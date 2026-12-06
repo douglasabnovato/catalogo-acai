@@ -2,9 +2,10 @@
  * CardapioPage.tsx · cardápio da Garagem Lanches: categorias, montagem de açaí, carrinho editável
  * e checkout que envia o pedido pelo WhatsApp (canal principal) e o registra no Supabase quando configurado.
  */
-import { useEffect, useReducer, useState, type FormEvent } from 'react';
-import { ShoppingBag, Utensils, Sparkles, PhoneCall, Check, ChevronRight, Flame, Coffee, Sandwich, Star, Home, PartyPopper, Minus, Plus, Trash2 } from 'lucide-react';
+import { useEffect, useReducer, useRef, useState, type FormEvent } from 'react';
+import { ShoppingBag, Utensils, Sparkles, PhoneCall, Check, ChevronRight, Flame, Coffee, Sandwich, Star, Home, PartyPopper, Minus, Plus, Search, Trash2 } from 'lucide-react';
 import { menuData, type MenuItem } from '../../entities/menu/model/menu.data';
+import { searchMenu } from '../../entities/menu/model/search';
 import { cartReducer, cartTotal, cartCount, loadCart, saveCart } from '../../entities/cart/model/cart';
 import { AcaiBuilderModal } from '../../features/order/ui/AcaiBuilderModal';
 import { buildWhatsAppMessage, validateCheckout, whatsAppUrl, phoneDigits, PAYMENT_LABELS, NOTES_MAX, type CheckoutErrors, type CheckoutForm, type PaymentMethod } from '../../features/order/model/order';
@@ -23,6 +24,19 @@ const CATEGORIES = [
   { id: 'bebidas', label: 'Sucos e Vitaminas', icon: Coffee },
   { id: 'takeaway', label: 'Para Casa', icon: Home },
 ];
+
+/* O status da busca espera a pessoa parar de digitar, para o leitor de tela não falar um número a cada tecla (R19 do #62) */
+export const SEARCH_STATUS_DELAY_MS = 500;
+
+/* Texto do status da busca: vazio sem termo; com a categoria quando ela não é "Todos", também sem resultado */
+function searchStatus(term: string, category: string) {
+  if (term.trim() === '') return '';
+  const found = searchMenu(menuData, category, term).length;
+  const label = CATEGORIES.find((item) => item.id === category)?.label;
+  const where = category === 'all' || !label ? '' : ` em ${label}`;
+  if (found === 0) return `Nenhum produto encontrado${where}.`;
+  return `${found} ${found === 1 ? 'produto encontrado' : 'produtos encontrados'}${where}.`;
+}
 
 const EMPTY_FORM: CheckoutForm = { name: '', phone: '', deliveryType: 'delivery', address: '', payment: 'pix', changeFor: '', notes: '' };
 const PAYMENTS = Object.keys(PAYMENT_LABELS) as PaymentMethod[];
@@ -46,6 +60,19 @@ export const CardapioPage = () => {
   const [selectedAcai, setSelectedAcai] = useState<MenuItem | null>(null);
   const [cart, dispatch] = useReducer(cartReducer, undefined, () => loadCart());
   const [activeCategory, setActiveCategory] = useState('all');
+  const [searchTerm, setSearchTerm] = useState('');
+  const searchInput = useRef<HTMLInputElement>(null);
+  const [searchAnnouncement, setSearchAnnouncement] = useState('');
+  const statusTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(statusTimer.current), []);
+
+  /* Ao digitar, o status muda só depois da pausa; ao trocar de categoria ou limpar, na hora. A lista muda sempre na hora */
+  const announceSearch = (term: string, category: string, wait: boolean) => {
+    window.clearTimeout(statusTimer.current);
+    const text = searchStatus(term, category);
+    if (wait && text) statusTimer.current = window.setTimeout(() => setSearchAnnouncement(text), SEARCH_STATUS_DELAY_MS);
+    else setSearchAnnouncement(text);
+  };
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [sentUrl, setSentUrl] = useState<string | null>(null);
   const [form, setForm] = useState<CheckoutForm>(EMPTY_FORM);
@@ -55,7 +82,16 @@ export const CardapioPage = () => {
   /* Mantém o pedido ao recarregar ou voltar do WhatsApp sem ter enviado. */
   useEffect(() => saveCart(cart), [cart]);
 
-  const filteredItems = activeCategory === 'all' ? menuData : menuData.filter((item) => item.category === activeCategory);
+  const filteredItems = searchMenu(menuData, activeCategory, searchTerm);
+  const searching = searchTerm.trim() !== '';
+  const activeLabel = CATEGORIES.find((category) => category.id === activeCategory)?.label ?? 'Todos';
+
+  /* Limpa a busca e devolve o foco ao campo, para digitar de novo */
+  const clearSearch = () => {
+    setSearchTerm('');
+    announceSearch('', activeCategory, false);
+    searchInput.current?.focus();
+  };
   const totalCents = cartTotal(cart);
   const count = cartCount(cart);
   /* Com um diálogo aberto, o fundo fica inerte: sem foco por Tab e fora da árvore de acessibilidade. */
@@ -145,7 +181,7 @@ export const CardapioPage = () => {
                 type="button"
                 key={category.id}
                 aria-pressed={isActive}
-                onClick={() => setActiveCategory(category.id)}
+                onClick={() => { setActiveCategory(category.id); announceSearch(searchTerm, category.id, false); }}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold whitespace-nowrap transition-all border ${isActive
                   ? 'bg-amber-400 border-amber-400 text-zinc-950'
                   : 'bg-zinc-900/80 border-zinc-800 text-zinc-300 hover:text-white hover:bg-zinc-800'
@@ -161,6 +197,39 @@ export const CardapioPage = () => {
 
       <main inert={dialogOpen} className="max-w-4xl mx-auto px-4 pt-6">
         <h2 className="sr-only">Produtos</h2>
+        {/* Busca por nome (#17): rótulo visível, ignora maiúsculas e acentos, respeita a categoria ativa */}
+        <div role="search" className="mb-4">
+          <label htmlFor="busca-cardapio" className="text-xs font-bold text-zinc-300 uppercase tracking-wider block mb-1">Buscar no cardápio</label>
+          <div className="relative">
+            <Search size={16} aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400" />
+            <input
+              id="busca-cardapio"
+              ref={searchInput}
+              type="search"
+              autoComplete="off"
+              value={searchTerm}
+              onChange={(e) => { setSearchTerm(e.target.value); announceSearch(e.target.value, activeCategory, true); }}
+              aria-describedby="busca-resultado"
+              placeholder="Ex.: açaí, coxinha, maracujá"
+              className={`${inputClass(false)} min-h-11 pl-11`}
+            />
+          </div>
+          {/* Quantos produtos aparecem, anunciado ao digitar (WCAG 4.1.3) */}
+          <p id="busca-resultado" role="status" className="text-[11px] text-zinc-400 mt-1 min-h-4">
+            {searchAnnouncement}
+          </p>
+        </div>
+        {searching && filteredItems.length === 0 && (
+          <div className="bg-zinc-900/60 border border-zinc-800/80 rounded-3xl p-5 text-center space-y-3">
+            <p className="text-sm font-bold text-white">Nenhum produto encontrado</p>
+            <p className="text-xs text-zinc-400">
+              Nada com “{searchTerm.trim()}”{activeCategory === 'all' ? '' : ` em ${activeLabel}`}.
+            </p>
+            <button type="button" onClick={clearSearch} className="min-h-11 bg-amber-400 hover:bg-amber-500 text-zinc-950 px-5 py-3 rounded-2xl text-xs font-black transition-all">
+              Limpar a busca
+            </button>
+          </div>
+        )}
         <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {filteredItems.map((item) => (
             <li key={item.id} className="bg-zinc-900/60 border border-zinc-800/80 hover:border-zinc-700 rounded-3xl p-5 transition-all flex flex-col justify-between">
