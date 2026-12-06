@@ -108,4 +108,76 @@ describe('CardapioPage', () => {
     expect(screen.getAllByRole('listitem')).toHaveLength(4);
   });
 });
+/* Busca por nome (#17): com resultado, sem resultado, com acento, a categoria ativa e o botão de limpar */
+describe('CardapioPage · busca', () => {
+  const produtos = () => within(screen.getByRole('main')).queryAllByRole('heading', { level: 3 }).map((h) => h.textContent);
+  const resultado = () => document.getElementById('busca-resultado')?.textContent;
+
+  it('o campo tem rótulo visível e fica dentro de uma região de busca', () => {
+    render(<CardapioPage />);
+    const campo = screen.getByRole('searchbox', { name: 'Buscar no cardápio' });
+    expect(screen.getByRole('search')).toContainElement(campo);
+    // O resultado é um status ligado ao campo pela descrição
+    expect(document.getElementById('busca-resultado')).toHaveAttribute('role', 'status');
+    expect(campo).toHaveAttribute('aria-describedby', 'busca-resultado');
+    expect(resultado()).toBe('');
+  });
+
+  it('"acai" sem acento acha os 6 açaís e anuncia a quantidade', async () => {
+    const user = userEvent.setup();
+    render(<CardapioPage />);
+    await user.type(screen.getByRole('searchbox', { name: 'Buscar no cardápio' }), 'acai');
+    expect(produtos()).toEqual(['Açaí 300ml', 'Açaí 400ml', 'Açaí 500ml', 'Açaí 700ml', 'Açaí 1 Litro', 'Açaí Barra 1 Kg']);
+    expect(resultado()).toBe('6 produtos encontrados.');
+  });
+
+  it('com acento e maiúsculas, acha o mesmo produto', async () => {
+    const user = userEvent.setup();
+    render(<CardapioPage />);
+    await user.type(screen.getByRole('searchbox', { name: 'Buscar no cardápio' }), 'MARACUJÁ');
+    expect(produtos()).toEqual(['Suco ou Vitamina - Maracujá']);
+    expect(resultado()).toBe('1 produto encontrado.');
+  });
+
+  it('respeita a categoria ativa e diz qual é', async () => {
+    const user = userEvent.setup();
+    render(<CardapioPage />);
+    await user.click(screen.getByRole('button', { name: 'Para Casa' }));
+    await user.type(screen.getByRole('searchbox', { name: 'Buscar no cardápio' }), 'açaí');
+    expect(produtos()).toEqual(['Açaí 1 Litro', 'Açaí Barra 1 Kg']);
+    expect(resultado()).toBe('2 produtos encontrados em Para Casa.');
+  });
+
+  it('sem resultado, diz "Nenhum produto encontrado", e "Limpar a busca" volta a lista e o foco ao campo', async () => {
+    const user = userEvent.setup();
+    render(<CardapioPage />);
+    const campo = screen.getByRole('searchbox', { name: 'Buscar no cardápio' });
+    await user.type(campo, 'pizza');
+    expect(produtos()).toEqual([]);
+    expect(resultado()).toBe('Nenhum produto encontrado.');
+    expect(screen.getByText('Nada com “pizza”.')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Limpar a busca' }));
+    expect(campo).toHaveValue('');
+    expect(campo).toHaveFocus();
+    expect(produtos()).toHaveLength(31);
+    expect(resultado()).toBe('');
+    expect(screen.queryByRole('button', { name: 'Limpar a busca' })).toBeNull();
+  });
+
+  it('sem resultado numa categoria, o aviso diz a categoria', async () => {
+    const user = userEvent.setup();
+    render(<CardapioPage />);
+    await user.click(screen.getByRole('button', { name: 'Sucos e Vitaminas' }));
+    await user.type(screen.getByRole('searchbox', { name: 'Buscar no cardápio' }), 'coxinha');
+    expect(screen.getByText('Nada com “coxinha” em Sucos e Vitaminas.')).toBeInTheDocument();
+  });
+
+  it('o produto achado vai ao pedido como antes', async () => {
+    const user = userEvent.setup();
+    render(<CardapioPage />);
+    await user.type(screen.getByRole('searchbox', { name: 'Buscar no cardápio' }), 'esfirra carne');
+    await user.click(screen.getByRole('button', { name: 'Adicionar: Esfirra Carne' }));
+    expect(screen.getByText('1 item no pedido')).toBeInTheDocument();
+  });
+});
 /* fim de CardapioPage.test.tsx */

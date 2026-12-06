@@ -109,6 +109,19 @@ for (const tela of TELAS) {
       expect(await violacoes(page)).toEqual([]);
     });
 
+    test('busca com resultado e sem resultado sem violações (#17)', async ({ page }) => {
+      await page.goto('./');
+      const campo = page.getByRole('searchbox', { name: 'Buscar no cardápio' });
+      await campo.fill('acai');
+      await expect(page.locator('#busca-resultado')).toHaveText('6 produtos encontrados.');
+      expect(await violacoes(page)).toEqual([]);
+      await campo.fill('pizza');
+      await expect(page.getByRole('button', { name: 'Limpar a busca' })).toBeVisible();
+      expect(await violacoes(page)).toEqual([]);
+      const rolagem = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(rolagem).toBeLessThanOrEqual(0);
+    });
+
     test('montador de açaí sem violações', async ({ page }) => {
       await page.goto('./');
       await page.getByRole('button', { name: 'Montar copo: Açaí 300ml' }).click();
@@ -189,6 +202,35 @@ test('só com teclado: abre o montador, Esc fecha e o foco volta, com contorno v
   await page.keyboard.press('Escape');
   await expect(dialogo).toBeHidden();
   await expect(botao).toBeFocused();
+});
+
+/* #17: a busca pelo teclado. O campo vem depois das categorias, com contorno visível; sem resultado, "Limpar a busca" devolve o foco ao campo */
+test('só com teclado: busca, não acha, limpa e acha', async ({ page }) => {
+  await page.goto('./');
+  const campo = page.getByRole('searchbox', { name: 'Buscar no cardápio' });
+  for (let i = 0; i < 15 && !(await campo.evaluate((el) => el === document.activeElement)); i += 1) await page.keyboard.press('Tab');
+  await expect(campo).toBeFocused();
+  // O campo vem depois da última categoria: a ordem do foco segue a da tela
+  await page.keyboard.press('Shift+Tab');
+  await expect(page.getByRole('button', { name: 'Para Casa' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect.poll(() => campo.evaluate((el) => {
+    const s = getComputedStyle(el);
+    return `${s.outlineStyle} ${s.outlineWidth}`;
+  })).toBe('solid 3px');
+
+  await page.keyboard.type('pizza');
+  await expect(page.locator('#busca-resultado')).toHaveText('Nenhum produto encontrado.');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Limpar a busca' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(campo).toBeFocused();
+  await expect(campo).toHaveValue('');
+
+  await page.keyboard.type('coxinha');
+  await expect(page.locator('#busca-resultado')).toHaveText('1 produto encontrado.');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Adicionar: Coxinha Frango c/ Catupiry' })).toBeFocused();
 });
 
 test('só com teclado: monta o pedido e chega ao formulário', async ({ page }) => {
