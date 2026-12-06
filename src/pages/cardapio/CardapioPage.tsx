@@ -25,6 +25,19 @@ const CATEGORIES = [
   { id: 'takeaway', label: 'Para Casa', icon: Home },
 ];
 
+/* O status da busca espera a pessoa parar de digitar, para o leitor de tela não falar um número a cada tecla (R19 do #62) */
+export const SEARCH_STATUS_DELAY_MS = 500;
+
+/* Texto do status da busca: vazio sem termo; com a categoria quando ela não é "Todos", também sem resultado */
+function searchStatus(term: string, category: string) {
+  if (term.trim() === '') return '';
+  const found = searchMenu(menuData, category, term).length;
+  const label = CATEGORIES.find((item) => item.id === category)?.label;
+  const where = category === 'all' || !label ? '' : ` em ${label}`;
+  if (found === 0) return `Nenhum produto encontrado${where}.`;
+  return `${found} ${found === 1 ? 'produto encontrado' : 'produtos encontrados'}${where}.`;
+}
+
 const EMPTY_FORM: CheckoutForm = { name: '', phone: '', deliveryType: 'delivery', address: '', payment: 'pix', changeFor: '', notes: '' };
 const PAYMENTS = Object.keys(PAYMENT_LABELS) as PaymentMethod[];
 
@@ -49,6 +62,17 @@ export const CardapioPage = () => {
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
   const searchInput = useRef<HTMLInputElement>(null);
+  const [searchAnnouncement, setSearchAnnouncement] = useState('');
+  const statusTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(statusTimer.current), []);
+
+  /* Ao digitar, o status muda só depois da pausa; ao trocar de categoria ou limpar, na hora. A lista muda sempre na hora */
+  const announceSearch = (term: string, category: string, wait: boolean) => {
+    window.clearTimeout(statusTimer.current);
+    const text = searchStatus(term, category);
+    if (wait && text) statusTimer.current = window.setTimeout(() => setSearchAnnouncement(text), SEARCH_STATUS_DELAY_MS);
+    else setSearchAnnouncement(text);
+  };
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [sentUrl, setSentUrl] = useState<string | null>(null);
   const [form, setForm] = useState<CheckoutForm>(EMPTY_FORM);
@@ -65,6 +89,7 @@ export const CardapioPage = () => {
   /* Limpa a busca e devolve o foco ao campo, para digitar de novo */
   const clearSearch = () => {
     setSearchTerm('');
+    announceSearch('', activeCategory, false);
     searchInput.current?.focus();
   };
   const totalCents = cartTotal(cart);
@@ -156,7 +181,7 @@ export const CardapioPage = () => {
                 type="button"
                 key={category.id}
                 aria-pressed={isActive}
-                onClick={() => setActiveCategory(category.id)}
+                onClick={() => { setActiveCategory(category.id); announceSearch(searchTerm, category.id, false); }}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold whitespace-nowrap transition-all border ${isActive
                   ? 'bg-amber-400 border-amber-400 text-zinc-950'
                   : 'bg-zinc-900/80 border-zinc-800 text-zinc-300 hover:text-white hover:bg-zinc-800'
@@ -183,7 +208,7 @@ export const CardapioPage = () => {
               type="search"
               autoComplete="off"
               value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              onChange={(e) => { setSearchTerm(e.target.value); announceSearch(e.target.value, activeCategory, true); }}
               aria-describedby="busca-resultado"
               placeholder="Ex.: açaí, coxinha, maracujá"
               className={`${inputClass(false)} min-h-11 pl-11`}
@@ -191,7 +216,7 @@ export const CardapioPage = () => {
           </div>
           {/* Quantos produtos aparecem, anunciado ao digitar (WCAG 4.1.3) */}
           <p id="busca-resultado" role="status" className="text-[11px] text-zinc-400 mt-1 min-h-4">
-            {searching && (filteredItems.length === 0 ? 'Nenhum produto encontrado.' : `${filteredItems.length} ${filteredItems.length === 1 ? 'produto encontrado' : 'produtos encontrados'}${activeCategory === 'all' ? '' : ` em ${activeLabel}`}.`)}
+            {searchAnnouncement}
           </p>
         </div>
         {searching && filteredItems.length === 0 && (

@@ -1,10 +1,10 @@
 /*
  * CardapioPage.test.tsx · fluxo principal: adicionar, editar o carrinho, validar e enviar pelo WhatsApp.
  */
-import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi, beforeEach } from 'vitest';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { CardapioPage } from './CardapioPage';
+import { CardapioPage, SEARCH_STATUS_DELAY_MS } from './CardapioPage';
 
 describe('CardapioPage', () => {
   beforeEach(() => {
@@ -128,7 +128,7 @@ describe('CardapioPage · busca', () => {
     render(<CardapioPage />);
     await user.type(screen.getByRole('searchbox', { name: 'Buscar no cardápio' }), 'acai');
     expect(produtos()).toEqual(['Açaí 300ml', 'Açaí 400ml', 'Açaí 500ml', 'Açaí 700ml', 'Açaí 1 Litro', 'Açaí Barra 1 Kg']);
-    expect(resultado()).toBe('6 produtos encontrados.');
+    await waitFor(() => expect(resultado()).toBe('6 produtos encontrados.'));
   });
 
   it('com acento e maiúsculas, acha o mesmo produto', async () => {
@@ -136,7 +136,7 @@ describe('CardapioPage · busca', () => {
     render(<CardapioPage />);
     await user.type(screen.getByRole('searchbox', { name: 'Buscar no cardápio' }), 'MARACUJÁ');
     expect(produtos()).toEqual(['Suco ou Vitamina - Maracujá']);
-    expect(resultado()).toBe('1 produto encontrado.');
+    await waitFor(() => expect(resultado()).toBe('1 produto encontrado.'));
   });
 
   it('respeita a categoria ativa e diz qual é', async () => {
@@ -145,7 +145,7 @@ describe('CardapioPage · busca', () => {
     await user.click(screen.getByRole('button', { name: 'Para Casa' }));
     await user.type(screen.getByRole('searchbox', { name: 'Buscar no cardápio' }), 'açaí');
     expect(produtos()).toEqual(['Açaí 1 Litro', 'Açaí Barra 1 Kg']);
-    expect(resultado()).toBe('2 produtos encontrados em Para Casa.');
+    await waitFor(() => expect(resultado()).toBe('2 produtos encontrados em Para Casa.'));
   });
 
   it('sem resultado, diz "Nenhum produto encontrado", e "Limpar a busca" volta a lista e o foco ao campo', async () => {
@@ -154,7 +154,7 @@ describe('CardapioPage · busca', () => {
     const campo = screen.getByRole('searchbox', { name: 'Buscar no cardápio' });
     await user.type(campo, 'pizza');
     expect(produtos()).toEqual([]);
-    expect(resultado()).toBe('Nenhum produto encontrado.');
+    await waitFor(() => expect(resultado()).toBe('Nenhum produto encontrado.'));
     expect(screen.getByText('Nada com “pizza”.')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Limpar a busca' }));
     expect(campo).toHaveValue('');
@@ -178,6 +178,66 @@ describe('CardapioPage · busca', () => {
     await user.type(screen.getByRole('searchbox', { name: 'Buscar no cardápio' }), 'esfirra carne');
     await user.click(screen.getByRole('button', { name: 'Adicionar: Esfirra Carne' }));
     expect(screen.getByText('1 item no pedido')).toBeInTheDocument();
+  });
+});
+/* R19 do #62: o status espera a pausa na digitação, diz a categoria também sem resultado, e espaços não buscam */
+describe('CardapioPage · status da busca', () => {
+  const produtos = () => within(screen.getByRole('main')).queryAllByRole('heading', { level: 3 }).map((h) => h.textContent);
+  const resultado = () => document.getElementById('busca-resultado')?.textContent;
+  afterEach(() => vi.useRealTimers());
+  /* Digita letra a letra, como o teclado, sem o userEvent (que trava com o relógio falso), com 100 ms entre as teclas */
+  const digitar = async (texto: string) => {
+    const campo = screen.getByRole('searchbox', { name: 'Buscar no cardápio' });
+    for (let i = 1; i <= texto.length; i += 1) {
+      fireEvent.change(campo, { target: { value: texto.slice(0, i) } });
+      await act(async () => { vi.advanceTimersByTime(100); });
+    }
+  };
+
+  it('ao digitar "acai 1 litro", a lista muda na hora e o status fala uma vez só, depois da pausa', async () => {
+    vi.useFakeTimers();
+    render(<CardapioPage />);
+    const falas: string[] = [];
+    const observador = new MutationObserver(() => falas.push(resultado() ?? ''));
+    observador.observe(document.getElementById('busca-resultado')!, { childList: true, subtree: true, characterData: true });
+    // 12 teclas em 1,2 s: cada uma reinicia a espera, então nada é dito enquanto a pessoa digita
+    await digitar('acai 1 litro');
+    expect(produtos()).toEqual(['Açaí 1 Litro']);
+    expect(resultado()).toBe('');
+    await act(async () => { vi.advanceTimersByTime(SEARCH_STATUS_DELAY_MS - 100 - 1); });
+    expect(resultado()).toBe('');
+    await act(async () => { vi.advanceTimersByTime(1); });
+    expect(resultado()).toBe('1 produto encontrado.');
+    expect(falas).toEqual(['1 produto encontrado.']);
+    observador.disconnect();
+  });
+
+  it('sem resultado, trocar de categoria muda o status na hora, com o nome dela', async () => {
+    const user = userEvent.setup();
+    render(<CardapioPage />);
+    await user.type(screen.getByRole('searchbox', { name: 'Buscar no cardápio' }), 'pizza');
+    await waitFor(() => expect(resultado()).toBe('Nenhum produto encontrado.'));
+    await user.click(screen.getByRole('button', { name: 'Combos' }));
+    expect(resultado()).toBe('Nenhum produto encontrado em Combos.');
+    await user.click(screen.getByRole('button', { name: 'Sucos e Vitaminas' }));
+    expect(resultado()).toBe('Nenhum produto encontrado em Sucos e Vitaminas.');
+    // E com resultado também: a troca não espera a pausa
+    await user.click(screen.getByRole('button', { name: 'Todos' }));
+    await user.clear(screen.getByRole('searchbox', { name: 'Buscar no cardápio' }));
+    await user.type(screen.getByRole('searchbox', { name: 'Buscar no cardápio' }), 'acai');
+    await user.click(screen.getByRole('button', { name: 'Açaís' }));
+    expect(resultado()).toBe('4 produtos encontrados em Açaís.');
+  });
+
+  it('só espaços não buscam: a lista fica inteira e nada é anunciado', async () => {
+    vi.useFakeTimers();
+    render(<CardapioPage />);
+    await digitar('   ');
+    await act(async () => { vi.advanceTimersByTime(SEARCH_STATUS_DELAY_MS * 2); });
+    expect(produtos()).toHaveLength(31);
+    expect(resultado()).toBe('');
+    expect(screen.queryByText('Nenhum produto encontrado')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Limpar a busca' })).toBeNull();
   });
 });
 /* fim de CardapioPage.test.tsx */
