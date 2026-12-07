@@ -65,3 +65,16 @@ test('botão de fechar o montador com 44×44 px', async ({ page }) => {
   expect(largura).toBeGreaterThanOrEqual(MINIMO);
   expect(altura).toBeGreaterThanOrEqual(MINIMO);
 });
+
+/* A busca (#17): o campo e o "Limpar a busca" com pelo menos 44 px de altura, e o campo na largura da tela */
+test('campo de busca e "Limpar a busca" com 44 px de altura', async ({ page }) => {
+  await page.goto('./');
+  const campo = page.getByRole('searchbox', { name: 'Buscar no cardápio' });
+  expect((await tamanho(campo)).altura).toBeGreaterThanOrEqual(MINIMO);
+  expect((await tamanho(campo)).largura).toBeGreaterThanOrEqual(375 - 2 * 16 - 1);
+  await campo.fill('pizza');
+  const limpar = await tamanho(page.getByRole('button', { name: 'Limpar a busca' }));
+  expect(limpar.altura).toBeGreaterThanOrEqual(MINIMO);
+  expect(limpar.largura).toBeGreaterThanOrEqual(MINIMO);
+});
+
