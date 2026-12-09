@@ -49,8 +49,8 @@ Este projeto foi construído utilizando tecnologias modernas de desenvolvimento 
 * **Tailwind CSS v4** (Estilização utilitária avançada)
 * **Lucide React** (Biblioteca de ícones modernos)
 * **Supabase** (Banco de dados relacional e políticas de segurança RLS)
-* **Vitest** + **Testing Library** (24 testes de regras e tela)
-* **Playwright** + **axe** (24 testes no navegador: fluxo, falhas, acessibilidade e alvos de toque)
+* **Vitest** + **Testing Library** (40 testes de regras e tela)
+* **Playwright** + **axe** (28 testes no navegador: fluxo, falhas, acessibilidade e alvos de toque)
 
 ---
 
@@ -61,10 +61,10 @@ npm install
 cp .env.example .env     # preencha VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY (opcional)
 npm run dev              # http://localhost:5173
 npm run lint
-npm test                 # 24 testes Vitest
+npm test                 # 40 testes Vitest
 npm run build            # gera o build em docs/
 npx playwright install chromium   # só na primeira vez
-npm run test:e2e         # 24 testes Playwright sobre o build (porta 4182; outra com PW_PORT)
+npm run test:e2e         # 28 testes Playwright sobre o build (porta 4182; outra com PW_PORT)
 ```
 
 O `@axe-core/playwright` exige Node 22.12 ou mais novo.
@@ -95,7 +95,7 @@ O site está na Vercel, com o build definido no `vercel.json`. O GitHub Pages es
 |---|---|
 | [documentacao/ANALISE.md](./documentacao/ANALISE.md) | Requisitos, diagnóstico, rubrica e BDD |
 | [documentacao/ARQUITETURA.md](./documentacao/ARQUITETURA.md) | C4, FSD, modelo de dados e ADRs |
-| [documentacao/MVP.md](./documentacao/MVP.md) | Estado do MVP: 11 de 12 critérios, N2, Finalizado: sim |
+| [documentacao/MVP.md](./documentacao/MVP.md) | Estado do MVP: 10 de 12 critérios, N2, Finalizado: não |
 | [documentacao/PLANO-DE-ACAO.md](./documentacao/PLANO-DE-ACAO.md) | Tarefas de 27/09/2026 e ciclos de 03/11 e 16/11/2026 (pesquisa, produto e engenharia) |
 | [documentacao/DEPLOY.md](./documentacao/DEPLOY.md) | Publicação na Vercel e passo a passo do responsável |
 | [documentacao/AVALIACAO.md](./documentacao/AVALIACAO.md) | Evidências e achados de 30/10/2026 |
@@ -108,13 +108,14 @@ O site está na Vercel, com o build definido no `vercel.json`. O GitHub Pages es
 
 ---
 
-## Estado e próximos passos (ciclo de 18/11/2026)
+## Estado e próximos passos (ciclo de 18/11/2026, conferido em 09/12/2026)
 
-No ar em https://catalogo-acai.vercel.app (HTTP 200 em 18/11/2026). Nível Vitrine (N2): 11 de 12 critérios atendidos, Finalizado: sim. Falta só a conta do GoatCounter (#7, do responsável). Alertas do Dependabot abertos: 0 em 18/11/2026 (os 16 de 16/11/2026 foram corrigidos pelos PRs #45 e #47, já na `main`). A `main` exige os jobs `build-and-test` e `e2e` verdes.
+No ar em https://catalogo-acai.vercel.app (HTTP 200 em 09/12/2026). Nível Vitrine (N2): 10 de 12 critérios atendidos, Finalizado: não. Faltam a conta do GoatCounter (#7, do responsável) e uma decisão sobre o alerta nº 23 do Dependabot (`minimatch` de desenvolvimento, aberto desde 06/12/2026). Antes, alertas abertos: 0 em 18/11/2026 (os 16 de 16/11/2026 foram corrigidos pelos PRs #45 e #47, já na `main`). A `main` exige os jobs `build-and-test` e `e2e` verdes.
 
 **O que foi feito**
 
-- Com um diálogo aberto, o cardápio atrás dele fica inerte (`inert`): sem foco e fora da árvore de acessibilidade. O axe passa a contar os itens que não decide sozinho (`incomplete`), com o contraste medido no teste (ciclo de 18/11/2026, #34; na sprint-19 pelo PR #51, entra na `main` com o merge do responsável).
+- Com um diálogo aberto, o cardápio atrás dele fica inerte (`inert`): sem foco e fora da árvore de acessibilidade. O axe passa a contar os itens que não decide sozinho (`incomplete`), com o contraste medido no teste (ciclo de 18/11/2026, #34; na sprint-19 pelo PR #51, na `main` desde 19/11/2026).
+- Busca por nome no cardápio (#17, PR #62, na `main` em 07/12/2026).
 - LCP medido de novo no site publicado depois da sprint-19: mediana 1,22 s (ciclo de 18/11/2026, #37).
 - Regra do Dependabot no README, seção "Dependências" (ciclo de 18/11/2026, #20).
 
@@ -131,7 +132,8 @@ No ar em https://catalogo-acai.vercel.app (HTTP 200 em 18/11/2026). Nível Vitri
 **O que queremos fazer**
 
 - Do responsável: fechar a #32 (alertas ligados, 0 abertos em 18/11/2026) e a #21 (proteção da `main` com `build-and-test` e `e2e`), criar a conta do GoatCounter com o código `douglasabnovato` (#7), confirmar o preço dos adicionais e o WhatsApp da loja (#3), fazer um pedido real e revisar a meta de 30% (#16) e decidir os PRs do Dependabot de versão maior (#50).
-- Do código (próximos passos): busca por nome no cardápio (#17), Lighthouse no CI com orçamento de LCP (#19) e o merge na `main` do fundo inerte e do axe com itens incompletos (#34).
+- Do código (próximos passos): Lighthouse no CI com orçamento de LCP (#19).
+- Com o responsável: decidir o alerta nº 23 do Dependabot (`minimatch`): atualizar o `package-lock.json` para a 11.0.10 ou registrar numa ADR.
 
 **Onde está a documentação**
 
