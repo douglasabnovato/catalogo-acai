@@ -9,6 +9,8 @@
 
 *Aplicativo de autoatendimento digital (estilo totem/delivery) desenvolvido para a Garagem Lanches, integrando cardápio imersivo, montador de açaí customizável em camadas, persistência de dados em tempo real e checkout integrado com o WhatsApp.*
 
+**No ar:** [catalogo-acai.vercel.app](https://catalogo-acai.vercel.app). Escolha os lanches, monte o seu açaí em camadas e envie o pedido pelo WhatsApp.
+
 </div>
 
 ---
