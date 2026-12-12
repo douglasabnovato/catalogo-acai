@@ -115,7 +115,7 @@ O site está na Vercel, com o build definido no `vercel.json`. O GitHub Pages es
 
 ---
 
-## Estado e próximos passos (ciclo de 18/11/2026, conferido em 12/12/2026)
+## Estado e próximos passos (sprint de 19/11/2026 na `main` pelo PR #52; conferido em 12/12/2026)
 
 No ar em https://catalogo-acai.vercel.app (`curl -sI` → HTTP 200 em 12/12/2026). Nível Vitrine (N2): 10 de 12 critérios atendidos, Finalizado: não. Faltam a conta do GoatCounter (#7, do responsável) e uma decisão sobre os 2 alertas abertos do Dependabot, ambos de desenvolvimento: o nº 23 (`minimatch`, baixo, desde 06/12/2026) e o nº 24 (`cross-spawn` 7.0.6, alto, desde 10/12/2026, corrigido na 7.1.0). Antes, alertas abertos: 0 em 18/11/2026 (os 16 de 16/11/2026 foram corrigidos pelos PRs #45 e #47, já na `main`). A `main` exige os jobs `build-and-test` e `e2e` verdes.
 
@@ -141,7 +141,7 @@ No ar em https://catalogo-acai.vercel.app (`curl -sI` → HTTP 200 em 12/12/2026
 **O que queremos fazer**
 
 - Do responsável: fechar a #32 (alertas ligados, 0 abertos em 18/11/2026) e a #21 (proteção da `main` com `build-and-test` e `e2e`), criar a conta do GoatCounter com o código `douglasabnovato` (#7), confirmar o preço dos adicionais e o WhatsApp da loja (#3), fazer um pedido real e revisar a meta de 30% (#16) e decidir os PRs do Dependabot de versão maior (#50).
-- Do código (próximos passos): Lighthouse no CI com orçamento de LCP (#19).
+- Do código (próximos passos): Lighthouse no CI com orçamento de LCP (#19). Em 12/12/2026 há 2 issues `proximo-passo` abertas, a #19 e a #53, que fecha quando a sprint chegar à `main`.
 - Com o responsável: decidir os alertas nº 23 (`minimatch`, 11.0.10) e nº 24 (`cross-spawn`, 7.1.0) do Dependabot: atualizar o `package-lock.json` ou registrar numa ADR.
 
 **Onde está a documentação**
