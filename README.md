@@ -115,7 +115,7 @@ O site está na Vercel, com o build definido no `vercel.json`. O GitHub Pages es
 
 ---
 
-## Estado e próximos passos (sprint de 19/11/2026 na `main` pelo PR #52; conferido em 12/12/2026)
+## Estado e próximos passos (estado da `main` conferido em 12/12/2026: sprint de 19/11/2026 pelo PR #52; depois #60, #63 e #66)
 
 No ar em https://catalogo-acai.vercel.app (`curl -sI` → HTTP 200 em 12/12/2026). Nível Vitrine (N2): 10 de 12 critérios atendidos, Finalizado: não. Faltam a conta do GoatCounter (#7, do responsável) e uma decisão sobre os 2 alertas abertos do Dependabot, ambos de desenvolvimento: o nº 23 (`minimatch`, baixo, desde 06/12/2026) e o nº 24 (`cross-spawn` 7.0.6, alto, desde 10/12/2026, corrigido na 7.1.0). Antes, alertas abertos: 0 em 18/11/2026 (os 16 de 16/11/2026 foram corrigidos pelos PRs #45 e #47, já na `main`). A `main` exige os jobs `build-and-test` e `e2e` verdes.
 
