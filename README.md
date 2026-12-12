@@ -11,6 +11,11 @@
 
 **No ar:** [catalogo-acai.vercel.app](https://catalogo-acai.vercel.app). Escolha os lanches, monte o seu açaí em camadas e envie o pedido pelo WhatsApp.
 
+<img src="./documentacao/imagens/cardapio-375.jpg" width="240" alt="Cardápio no celular, a 375 px: logo da Garagem Lanches, abas de categoria (Todos, Açaís, Salgados), campo de busca e os cards do Açaí 300ml, 400ml e 500ml com preço e o botão Montar copo">
+<img src="./documentacao/imagens/checkout-1280.jpg" width="520" alt="Checkout aberto no computador, a 1280 px: diálogo Seu pedido com 1 Esfirra Carne, total de R$ 9,50, nome e telefone fictícios preenchidos, Retirada no balcão e Pix selecionados">
+
+*Capturas do site publicado em 12/12/2026, com dados fictícios.*
+
 </div>
 
 ---
@@ -110,13 +115,15 @@ O site está na Vercel, com o build definido no `vercel.json`. O GitHub Pages es
 
 ---
 
-## Estado e próximos passos (ciclo de 18/11/2026, conferido em 09/12/2026)
+## Estado e próximos passos (ciclo de 18/11/2026, conferido em 12/12/2026)
 
-No ar em https://catalogo-acai.vercel.app (HTTP 200 em 09/12/2026). Nível Vitrine (N2): 10 de 12 critérios atendidos, Finalizado: não. Faltam a conta do GoatCounter (#7, do responsável) e uma decisão sobre o alerta nº 23 do Dependabot (`minimatch` de desenvolvimento, aberto desde 06/12/2026). Antes, alertas abertos: 0 em 18/11/2026 (os 16 de 16/11/2026 foram corrigidos pelos PRs #45 e #47, já na `main`). A `main` exige os jobs `build-and-test` e `e2e` verdes.
+No ar em https://catalogo-acai.vercel.app (`curl -sI` → HTTP 200 em 12/12/2026). Nível Vitrine (N2): 10 de 12 critérios atendidos, Finalizado: não. Faltam a conta do GoatCounter (#7, do responsável) e uma decisão sobre os 2 alertas abertos do Dependabot, ambos de desenvolvimento: o nº 23 (`minimatch`, baixo, desde 06/12/2026) e o nº 24 (`cross-spawn` 7.0.6, alto, desde 10/12/2026, corrigido na 7.1.0). Antes, alertas abertos: 0 em 18/11/2026 (os 16 de 16/11/2026 foram corrigidos pelos PRs #45 e #47, já na `main`). A `main` exige os jobs `build-and-test` e `e2e` verdes.
 
 **O que foi feito**
 
 - Com um diálogo aberto, o cardápio atrás dele fica inerte (`inert`): sem foco e fora da árvore de acessibilidade. O axe passa a contar os itens que não decide sozinho (`incomplete`), com o contraste medido no teste (ciclo de 18/11/2026, #34; na sprint-19 pelo PR #51, na `main` desde 19/11/2026).
+- Capturas do site publicado no topo do README: cardápio a 375 px e checkout a 1280 px, com dados fictícios (#53).
+- Link do site no topo do README (#56, PR #67, na sprint de 11/12/2026).
 - Busca por nome no cardápio (#17, PR #62, na `main` em 07/12/2026).
 - LCP medido de novo no site publicado depois da sprint-19: mediana 1,22 s (ciclo de 18/11/2026, #37).
 - Regra do Dependabot no README, seção "Dependências" (ciclo de 18/11/2026, #20).
@@ -135,7 +142,7 @@ No ar em https://catalogo-acai.vercel.app (HTTP 200 em 09/12/2026). Nível Vitri
 
 - Do responsável: fechar a #32 (alertas ligados, 0 abertos em 18/11/2026) e a #21 (proteção da `main` com `build-and-test` e `e2e`), criar a conta do GoatCounter com o código `douglasabnovato` (#7), confirmar o preço dos adicionais e o WhatsApp da loja (#3), fazer um pedido real e revisar a meta de 30% (#16) e decidir os PRs do Dependabot de versão maior (#50).
 - Do código (próximos passos): Lighthouse no CI com orçamento de LCP (#19).
-- Com o responsável: decidir o alerta nº 23 do Dependabot (`minimatch`): atualizar o `package-lock.json` para a 11.0.10 ou registrar numa ADR.
+- Com o responsável: decidir os alertas nº 23 (`minimatch`, 11.0.10) e nº 24 (`cross-spawn`, 7.1.0) do Dependabot: atualizar o `package-lock.json` ou registrar numa ADR.
 
 **Onde está a documentação**
 
