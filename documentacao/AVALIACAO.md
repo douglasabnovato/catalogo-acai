@@ -1,5 +1,7 @@
 # Avaliação — Garagem Lanches (catalogo-acai)
 
+> **Registro histórico, de 30/10/2026.** Descreve o projeto naquela data; o que mudou depois não está aqui. O estado de hoje está em [MVP.md](MVP.md).
+
 > Data: 30/10/2026 · Base: `main` em `7ca6db8` · Complementa `ANALISE.md`, de 27/09/2026.
 
 ## Evidências

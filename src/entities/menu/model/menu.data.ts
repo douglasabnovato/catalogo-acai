@@ -8,10 +8,10 @@ export interface MenuItem {
 
 export const menuData: MenuItem[] = [
   // Açaís
-  { id: 'acai-300', name: 'Açaí 300ml', category: 'acai', price: 17.90, description: 'Artesanal feito na hora com direito a 3 acompanhamentos em camadas.' },
-  { id: 'acai-400', name: 'Açaí 400ml', category: 'acai', price: 21.90, description: 'Artesanal feito na hora com direito a 3 acompanhamentos em camadas.' },
-  { id: 'acai-500', name: 'Açaí 500ml', category: 'acai', price: 24.90, description: 'Artesanal feito na hora com direito a 3 acompanhamentos em camadas.' },
-  { id: 'acai-700', name: 'Açaí 700ml', category: 'acai', price: 26.90, description: 'Artesanal feito na hora com direito a 3 acompanhamentos em camadas.' },
+  { id: 'acai-300', name: 'Açaí 300ml', category: 'acai', price: 17.90, description: 'Copo com 3 acompanhamentos em camadas, à sua escolha.' },
+  { id: 'acai-400', name: 'Açaí 400ml', category: 'acai', price: 21.90, description: 'Copo com 3 acompanhamentos em camadas, à sua escolha.' },
+  { id: 'acai-500', name: 'Açaí 500ml', category: 'acai', price: 24.90, description: 'Copo com 3 acompanhamentos em camadas, à sua escolha.' },
+  { id: 'acai-700', name: 'Açaí 700ml', category: 'acai', price: 26.90, description: 'Copo com 3 acompanhamentos em camadas, à sua escolha.' },
   
   // Salgados
   { id: 'salgado-1', name: 'Esfirra Frango c/ Catupiry', category: 'salgados', price: 9.50 },
