@@ -54,7 +54,9 @@ Hoje fica desligado. Por que o RLS vem antes: a chave `anon` vai dentro do JavaS
 4. Em **Deployments**, clicar em **Redeploy** no último deploy de Production.
 5. Conferir o RLS: fazer um pedido de teste com nome fictício e ver a linha na tabela `orders` do painel. Depois, no console do navegador do site, tentar ler `orders` com a chave `anon`: deve voltar lista vazia.
 
-Antes, decidir com a loja o cuidado com nome, telefone e endereço (LGPD). O projeto Supabase gratuito pode estar pausado; religar é do responsável.
+**Antes de ligar, mude o aviso do envio.** Hoje a tela diz que o site não guarda os dados. Com o Supabase ligado, essa frase some sozinha, mas a tela precisa passar a dizer o que é guardado, por quanto tempo e como pedir a exclusão.
+
+Também antes, decidir com a loja o cuidado com nome, telefone e endereço (LGPD). O projeto Supabase gratuito pode estar pausado; religar é do responsável.
 
 ## Rodar localmente
 

@@ -72,7 +72,7 @@
 
 ## 3. Fora do MVP
 
-Gravar pedidos no Supabase: **a decisão proposta é não ligar no MVP**, porque o WhatsApp já entrega o pedido à loja e gravar dados pessoais exigiria mais cuidado com LGPD. O código continua pronto. Também ficam fora pagamento online e painel da loja. A lista é uma proposta e pode mudar com a decisão do responsável.
+Gravar pedidos no Supabase: **decidido em 25/12/2026: não ligar**, porque o WhatsApp já entrega o pedido à loja e gravar dados pessoais exigiria mais cuidado com LGPD. O código continua pronto. Ligar o Supabase exige mudar antes o aviso do envio, que hoje diz que o site não guarda os dados ([DEPLOY.md](DEPLOY.md)). Também ficam fora pagamento online e painel da loja. A lista é uma proposta e pode mudar com a decisão do responsável.
 
 ## Medições de 18/11/2026
 
