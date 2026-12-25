@@ -404,7 +404,7 @@ export const CardapioPage = () => {
 
             <div id="aviso-demonstracao" className="rounded-2xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-xs text-amber-100 space-y-1">
               <p><strong>Isto é uma demonstração.</strong> O pedido não é preparado nem entregue.</p>
-              <p>Use dados fictícios: eles só vão na mensagem do WhatsApp, e o site não os guarda.</p>
+              <p>Use dados fictícios{supabase ? '.' : ': eles só vão na mensagem do WhatsApp, e o site não os guarda.'}</p>
             </div>
 
             <div className="flex gap-3 pt-2">

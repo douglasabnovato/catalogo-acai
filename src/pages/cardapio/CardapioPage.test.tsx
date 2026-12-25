@@ -20,7 +20,7 @@ describe('CardapioPage', () => {
     const dialog = screen.getByRole('dialog', { name: 'Seu pedido' });
     const send = within(dialog).getByRole('button', { name: /Enviar no WhatsApp/ });
     expect(send).toHaveAccessibleDescription(/O pedido não é preparado nem entregue/);
-    expect(dialog).not.toHaveTextContent(/preparar e entregar/);
+    expect(dialog).toHaveTextContent('o site não os guarda');
     await user.type(within(dialog).getByLabelText(/Seu nome/), 'Ana Lima');
     await user.type(within(dialog).getByLabelText(/WhatsApp/), '(32) 99999-0000');
     await user.click(within(dialog).getByRole('button', { name: 'Retirada no balcão' }));

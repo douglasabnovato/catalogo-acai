@@ -58,7 +58,7 @@ Este projeto foi construído utilizando tecnologias modernas de desenvolvimento 
 * **Tailwind CSS v4** (Estilização utilitária avançada)
 * **Lucide React** (Biblioteca de ícones modernos)
 * **Supabase** (Banco de dados relacional e políticas de segurança RLS)
-* **Vitest** + **Testing Library** (44 testes de regras e tela)
+* **Vitest** + **Testing Library** (45 testes de regras e tela)
 * **Playwright** + **axe** (31 testes no navegador: fluxo, falhas, acessibilidade, alvos de toque e publicação)
 
 ---
@@ -70,7 +70,7 @@ npm ci
 cp -n .env.example .env  # preencha VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY (opcional)
 npm run dev              # http://localhost:5173
 npm run lint
-npm test                 # 44 testes Vitest
+npm test                 # 45 testes Vitest
 npm run build            # gera o build em docs/
 npx playwright install chromium   # só na primeira vez
 npm run test:e2e         # 31 testes Playwright sobre o build (porta 4182; outra com PW_PORT)
