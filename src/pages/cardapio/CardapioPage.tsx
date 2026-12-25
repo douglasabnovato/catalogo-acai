@@ -246,7 +246,7 @@ export const CardapioPage = () => {
               </div>
               <div className="pt-4 mt-4 border-t border-zinc-800/60 flex items-center justify-between">
                 <span className="text-[11px] uppercase tracking-wider text-zinc-400 font-bold">
-                  {item.category === 'acai' ? 'Artesanal customizável' : 'Pronto para consumo'}
+                  {item.category === 'acai' ? 'Monte do seu jeito' : 'Sem montagem'}
                 </span>
                 <button
                   type="button"
@@ -404,7 +404,7 @@ export const CardapioPage = () => {
 
             <div id="aviso-demonstracao" className="rounded-2xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-xs text-amber-100 space-y-1">
               <p><strong>Isto é uma demonstração.</strong> O pedido não é preparado nem entregue.</p>
-              <p>O site não guarda seu nome, telefone nem endereço: eles só vão na mensagem do WhatsApp, se você a enviar. Prefira dados fictícios.</p>
+              <p>Use dados fictícios: eles só vão na mensagem do WhatsApp, e o site não os guarda.</p>
             </div>
 
             <div className="flex gap-3 pt-2">
@@ -412,7 +412,7 @@ export const CardapioPage = () => {
                 Continuar comprando
               </button>
               <button type="submit" disabled={cart.length === 0} aria-describedby="aviso-demonstracao" className="flex-1 bg-emerald-400 hover:bg-emerald-300 disabled:opacity-50 text-zinc-950 py-3 rounded-2xl text-xs font-black transition-all flex items-center justify-center gap-1.5">
-                <Check size={16} aria-hidden="true" /> Enviar no WhatsApp
+                <Check size={16} aria-hidden="true" className="shrink-0 hidden sm:block" /> Enviar no WhatsApp
               </button>
             </div>
           </form>
