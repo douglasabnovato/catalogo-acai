@@ -11,6 +11,23 @@ describe('CardapioPage', () => {
     vi.spyOn(window, 'open').mockReturnValue(null);
   });
 
+  it('avisa que é demonstração na página, antes do envio e depois dele', async () => {
+    const user = userEvent.setup();
+    render(<CardapioPage />);
+    expect(screen.getByText(/o pedido não é preparado nem entregue/)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Adicionar: Esfirra Carne' }));
+    await user.click(screen.getByRole('button', { name: /Ver pedido/ }));
+    const dialog = screen.getByRole('dialog', { name: 'Seu pedido' });
+    const send = within(dialog).getByRole('button', { name: /Enviar no WhatsApp/ });
+    expect(send).toHaveAccessibleDescription(/O pedido não é preparado nem entregue/);
+    expect(dialog).toHaveTextContent('o site não os guarda');
+    await user.type(within(dialog).getByLabelText(/Seu nome/), 'Ana Lima');
+    await user.type(within(dialog).getByLabelText(/WhatsApp/), '(32) 99999-0000');
+    await user.click(within(dialog).getByRole('button', { name: 'Retirada no balcão' }));
+    await user.click(send);
+    expect(screen.getByRole('dialog', { name: 'Pedido pronto para envio!' })).toHaveTextContent('nada será preparado nem entregue');
+  });
+
   it('mantém o pedido ao recarregar a página e limpa depois do envio', async () => {
     const user = userEvent.setup();
     const { unmount } = render(<CardapioPage />);
@@ -67,7 +84,7 @@ describe('CardapioPage', () => {
       await user.click(within(dialog).getByRole('button', { name: topping }));
     }
     expect(within(dialog).getByText(/19,90/)).toBeInTheDocument();
-    expect(within(dialog).getByText('inclui 1 adicional(is)')).toBeInTheDocument();
+    expect(within(dialog).getByText('inclui 1 adicional (R$ 2,00)')).toBeInTheDocument();
     expect(within(dialog).getByRole('note')).toHaveTextContent('Valor dos adicionais ilustrativo');
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();

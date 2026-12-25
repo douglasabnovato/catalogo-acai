@@ -2,12 +2,14 @@
 
 <div align="center">
 
-[![Status do Projeto](https://img.shields.io/badge/STATUS-EM%20PRODU%C3%87%C3%83O-emerald?style=for-the-badge)](https://github.com)
+[![Status do Projeto](https://img.shields.io/badge/STATUS-DEMONSTRA%C3%87%C3%83O-amber?style=for-the-badge)](https://github.com)
 [![Tecnologias](https://img.shields.io/badge/React-Vite-blue?style=for-the-badge&logo=react)](https://react.dev)
 [![Estilização](https://img.shields.io/badge/TailwindCSS-v4-cyan?style=for-the-badge&logo=tailwindcss)](https://tailwindcss.com)
 [![Banco de Dados](https://img.shields.io/badge/Supabase-Database-green?style=for-the-badge&logo=supabase)](https://supabase.com)
 
-*Aplicativo de autoatendimento digital (estilo totem/delivery) desenvolvido para a Garagem Lanches, integrando cardápio imersivo, montador de açaí customizável em camadas, persistência de dados em tempo real e checkout integrado com o WhatsApp.*
+*Aplicativo de autoatendimento digital (estilo totem/delivery) de demonstração, inspirado na Garagem Lanches, com cardápio imersivo, montador de açaí em camadas e checkout que abre o pedido pronto no WhatsApp.*
+
+> **Site de demonstração.** O pedido não é preparado nem entregue, o WhatsApp é de teste e os preços são de exemplo.
 
 **No ar:** [catalogo-acai.vercel.app](https://catalogo-acai.vercel.app). Escolha os lanches, monte o seu açaí em camadas e envie o pedido pelo WhatsApp.
 
@@ -41,8 +43,8 @@ O projeto foi estruturado com base no material físico e promocional da lanchone
 * 🛒 **Carrinho Flutuante e Editável:** Acompanhamento em tempo real, com ajuste de quantidade e remoção de itens antes de enviar.
 * 📋 **Checkout Inteligente:** Coleta de dados essenciais do cliente (Nome Completo, WhatsApp/Telefone, tipo de atendimento entre Entrega em Casa ou Retirada no Balcão, e Endereço com Referência).
 * 💳 **Pagamento e observação:** O cliente escolhe Pix, cartão ou dinheiro (com "troco para", que não aceita valor menor que o total) e pode deixar uma observação. Tudo vai na mensagem do WhatsApp; o pagamento é feito com a loja.
-* 🗄️ **Persistência opcional no Supabase:** O código registra os pedidos quando as variáveis estão configuradas. O site publicado hoje não as usa, então os pedidos seguem só pelo WhatsApp.
-* 💬 **Disparo via WhatsApp:** Formatação automática de uma mensagem limpa e profissional contendo todos os dados do cliente e os itens do pedido, abrindo diretamente no canal de atendimento da lanchonete.
+* 🗄️ **Sem banco de dados:** O site publicado não grava pedidos (decisão de 25/12/2026). O código tem uma integração opcional com o Supabase, desligada.
+* 💬 **Disparo via WhatsApp:** Formatação automática de uma mensagem limpa e profissional contendo todos os dados do cliente e os itens do pedido, abrindo num WhatsApp de teste.
 * 🎉 **Tela de Sucesso e Reset:** Feedback visual após o envio do pedido e retorno imediato ao cardápio pronto para novos atendimentos.
 
 ---
@@ -56,7 +58,7 @@ Este projeto foi construído utilizando tecnologias modernas de desenvolvimento 
 * **Tailwind CSS v4** (Estilização utilitária avançada)
 * **Lucide React** (Biblioteca de ícones modernos)
 * **Supabase** (Banco de dados relacional e políticas de segurança RLS)
-* **Vitest** + **Testing Library** (40 testes de regras e tela)
+* **Vitest** + **Testing Library** (45 testes de regras e tela)
 * **Playwright** + **axe** (31 testes no navegador: fluxo, falhas, acessibilidade, alvos de toque e publicação)
 
 ---
@@ -68,7 +70,7 @@ npm ci
 cp -n .env.example .env  # preencha VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY (opcional)
 npm run dev              # http://localhost:5173
 npm run lint
-npm test                 # 40 testes Vitest
+npm test                 # 45 testes Vitest
 npm run build            # gera o build em docs/
 npx playwright install chromium   # só na primeira vez
 npm run test:e2e         # 31 testes Playwright sobre o build (porta 4182; outra com PW_PORT)
@@ -121,6 +123,7 @@ No ar em https://catalogo-acai.vercel.app (`curl -sI` → HTTP 200 em 12/12/2026
 
 **O que foi feito**
 
+- O site avisa que é demonstração no cardápio, antes do envio e depois dele (25/12/2026, #3).
 - Cartão com título, descrição e imagem ao compartilhar o link, cache longo só nos arquivos com hash no nome e cabeçalhos básicos de segurança, com teste em `e2e/publicacao.pw.ts` (25/12/2026). Valem no site depois da publicação.
 - Com um diálogo aberto, o cardápio atrás dele fica inerte (`inert`): sem foco e fora da árvore de acessibilidade. O axe passa a contar os itens que não decide sozinho (`incomplete`), com o contraste medido no teste (ciclo de 18/11/2026, #34; na sprint-19 pelo PR #51, na `main` desde 19/11/2026).
 - Capturas do site publicado no topo do README: cardápio a 375 px e checkout a 1280 px, com dados fictícios (#53).
@@ -141,7 +144,7 @@ No ar em https://catalogo-acai.vercel.app (`curl -sI` → HTTP 200 em 12/12/2026
 
 **O que queremos fazer**
 
-- Do responsável: fechar a #32 (alertas ligados, 0 abertos em 18/11/2026) e a #21 (proteção da `main` com `build-and-test` e `e2e`), criar a conta do GoatCounter com o código `douglasabnovato` (#7), confirmar o preço dos adicionais e o WhatsApp da loja (#3), fazer um pedido real e revisar a meta de 30% (#16) e decidir os PRs do Dependabot de versão maior (#50).
+- Do responsável: fechar a #32 (alertas ligados, 0 abertos em 18/11/2026) e a #21 (proteção da `main` com `build-and-test` e `e2e`), criar a conta do GoatCounter com o código `douglasabnovato` (#7), chamar uma pessoa para testar o fluxo (#16) e decidir os PRs do Dependabot de versão maior (#50).
 - Do código (próximos passos): Lighthouse no CI com orçamento de LCP (#19). Em 12/12/2026 há 2 issues `proximo-passo` abertas, a #19 e a #53, que fecha quando a sprint chegar à `main`.
 - Com o responsável: levar à `main` a correção dos alertas nº 23 (`minimatch` 11.0.10), nº 24 e nº 25 (`cross-spawn` 7.1.2). Eles fecham no GitHub nesse momento.
 
@@ -150,3 +153,7 @@ No ar em https://catalogo-acai.vercel.app (`curl -sI` → HTTP 200 em 12/12/2026
 - [documentacao/MVP.md](documentacao/MVP.md): critérios, evidências e medições.
 - [documentacao/PLANO-DE-ACAO.md](documentacao/PLANO-DE-ACAO.md): seção "Ciclo de 16/11/2026", com pesquisa, produto e engenharia.
 - [documentacao/DEPLOY.md](documentacao/DEPLOY.md): publicação na Vercel e passo a passo do responsável.
+
+## Licença
+
+[MIT](LICENSE), para o código.

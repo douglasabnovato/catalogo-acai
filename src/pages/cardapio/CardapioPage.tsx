@@ -12,7 +12,6 @@ import { buildWhatsAppMessage, validateCheckout, whatsAppUrl, phoneDigits, PAYME
 import { supabase } from '../../shared/api/supabase';
 import { Dialog } from '../../shared/ui/Dialog';
 import { formatBRL, toCents } from '../../shared/lib/money';
-import { STORE } from '../../shared/config/store';
 import { trackEvent } from '../../shared/lib/metrics';
 
 const CATEGORIES = [
@@ -156,7 +155,7 @@ export const CardapioPage = () => {
             </div>
             <div>
               <h1 className="text-lg font-black tracking-wider text-white">GARAGEM <span className="text-amber-400">LANCHES</span></h1>
-              <p className="text-[11px] text-zinc-400 font-medium">Cardápio digital · feito na hora</p>
+              <p className="text-[11px] text-zinc-400 font-medium">Cardápio digital · demonstração</p>
             </div>
           </div>
           <a
@@ -196,6 +195,9 @@ export const CardapioPage = () => {
       </nav>
 
       <main inert={dialogOpen} className="max-w-4xl mx-auto px-4 pt-6">
+        <p className="mb-4 rounded-2xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-xs text-amber-100">
+          <strong>Site de demonstração.</strong> Os preços são de exemplo, e o pedido não é preparado nem entregue.
+        </p>
         <h2 className="sr-only">Produtos</h2>
         {/* Busca por nome (#17): rótulo visível, ignora maiúsculas e acentos, respeita a categoria ativa */}
         <div role="search" className="mb-4">
@@ -244,7 +246,7 @@ export const CardapioPage = () => {
               </div>
               <div className="pt-4 mt-4 border-t border-zinc-800/60 flex items-center justify-between">
                 <span className="text-[11px] uppercase tracking-wider text-zinc-400 font-bold">
-                  {item.category === 'acai' ? 'Artesanal customizável' : 'Pronto para consumo'}
+                  {item.category === 'acai' ? 'Monte do seu jeito' : 'Sem montagem'}
                 </span>
                 <button
                   type="button"
@@ -377,7 +379,7 @@ export const CardapioPage = () => {
                   </button>
                 ))}
               </div>
-              <p className="text-[11px] text-zinc-400 mt-1">O pagamento é feito com a loja, na entrega ou na retirada.</p>
+              <p className="text-[11px] text-zinc-400 mt-1">É só para mostrar o fluxo: nada é cobrado.</p>
             </fieldset>
 
             {form.payment === 'dinheiro' && (
@@ -400,16 +402,17 @@ export const CardapioPage = () => {
                 : <p id="checkout-notes-hint" className="text-[11px] text-zinc-400 mt-1">Até {NOTES_MAX} caracteres. Não escreva senhas nem dados de cartão.</p>}
             </div>
 
-            <p className="text-[11px] text-zinc-400">
-              Seus dados são usados só para preparar e entregar este pedido pela {STORE.name}.
-            </p>
+            <div id="aviso-demonstracao" className="rounded-2xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-xs text-amber-100 space-y-1">
+              <p><strong>Isto é uma demonstração.</strong> O pedido não é preparado nem entregue.</p>
+              <p>Use dados fictícios{supabase ? '.' : ': eles só vão na mensagem do WhatsApp, e o site não os guarda.'}</p>
+            </div>
 
             <div className="flex gap-3 pt-2">
               <button type="button" onClick={() => setIsCheckoutOpen(false)} className="flex-1 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 py-3 rounded-2xl text-xs font-bold transition-all">
                 Continuar comprando
               </button>
-              <button type="submit" disabled={cart.length === 0} className="flex-1 bg-emerald-400 hover:bg-emerald-300 disabled:opacity-50 text-zinc-950 py-3 rounded-2xl text-xs font-black transition-all flex items-center justify-center gap-1.5">
-                <Check size={16} aria-hidden="true" /> Enviar no WhatsApp
+              <button type="submit" disabled={cart.length === 0} aria-describedby="aviso-demonstracao" className="flex-1 bg-emerald-400 hover:bg-emerald-300 disabled:opacity-50 text-zinc-950 py-3 rounded-2xl text-xs font-black transition-all flex items-center justify-center gap-1.5">
+                <Check size={16} aria-hidden="true" className="shrink-0 hidden sm:block" /> Enviar no WhatsApp
               </button>
             </div>
           </form>
@@ -424,7 +427,7 @@ export const CardapioPage = () => {
           <div>
             <h2 id="success-title" className="text-lg font-black text-white">Pedido pronto para envio!</h2>
             <p className="text-xs text-zinc-300 mt-1 leading-relaxed">
-              Abrimos o WhatsApp da loja com o seu pedido. Toque em <strong>enviar</strong> na conversa para concluir.
+              Abrimos o WhatsApp de teste com o seu pedido. Toque em <strong>enviar</strong> na conversa para ver o fluxo até o fim. É uma demonstração: nada será preparado nem entregue.
             </p>
           </div>
           <a href={sentUrl} target="_blank" rel="noreferrer" className="block text-xs font-bold text-emerald-300 underline">

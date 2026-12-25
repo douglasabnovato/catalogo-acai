@@ -44,9 +44,21 @@ export function acaiPriceCents(baseCents: number, toppingsCount: number, hasWhey
   return baseCents + extras * STORE.extraToppingCents + (hasWhey ? STORE.wheyCents : 0);
 }
 
+/* Adicionais cobrados, com o valor somado: "1 adicional (R$ 2,00)", "2 adicionais (R$ 4,00)"; vazio se não houver. */
+export function extrasText(extras: number): string {
+  if (extras <= 0) return '';
+  return `${extras} ${extras === 1 ? 'adicional' : 'adicionais'} (${formatBRL(extras * STORE.extraToppingCents)})`;
+}
+
 /* Mantém só os dígitos do telefone. */
 export function phoneDigits(phone: string): string {
   return phone.replace(/\D/g, '');
+}
+
+/* Telefone com DDD para leitura: (32) 99999-0000 ou (32) 3333-0000; fora de 10 ou 11 dígitos, devolve como veio. */
+export function formatPhone(phone: string): string {
+  const parts = /^(\d{2})(\d{4,5})(\d{4})$/.exec(phoneDigits(phone));
+  return parts ? `(${parts[1]}) ${parts[2]}-${parts[3]}` : phone.trim();
 }
 
 /* Valida o formulário; telefone com DDD (10 ou 11 dígitos); troco nunca menor que o total. */
@@ -74,7 +86,7 @@ export function buildWhatsAppMessage(form: CheckoutForm, lines: CartLine[]): str
     `*NOVO PEDIDO - ${STORE.name.toUpperCase()}*`,
     '',
     `*Cliente:* ${form.name.trim()}`,
-    `*WhatsApp:* ${form.phone.trim()}`,
+    `*WhatsApp:* ${formatPhone(form.phone)}`,
     `*Tipo:* ${form.deliveryType === 'delivery' ? 'Entrega em casa' : 'Retirada no balcão'}`,
   ];
   if (form.deliveryType === 'delivery') rows.push(`*Endereço/Referência:* ${form.address.trim()}`);
