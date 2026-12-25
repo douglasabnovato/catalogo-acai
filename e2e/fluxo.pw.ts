@@ -60,9 +60,10 @@ test('no site publicado, enviar o pedido conta o evento sem dado pessoal', async
   }));
   await page.goto('https://catalogo-acai.vercel.app/');
   await expect(page.locator('script[data-goatcounter]')).toHaveAttribute('data-goatcounter', 'https://douglasabnovato.goatcounter.com/count');
+  await expect(page.locator('script[data-goatcounter]')).toHaveAttribute('data-goatcounter-settings', '{"path":"/catalogo-acai/"}');
   await montarEEnviar(page);
   const contagens = await page.evaluate(() => (window as unknown as { contagens: unknown[] }).contagens);
-  expect(contagens).toContainEqual({ path: 'pedido-enviado', title: 'pedido-enviado', event: true });
+  expect(contagens).toContainEqual({ path: 'catalogo-acai/pedido-enviado', title: 'catalogo-acai/pedido-enviado', event: true });
   expect(JSON.stringify(contagens)).not.toMatch(/Pessoa Teste|90000/);
 });
 /* fim de e2e/fluxo.pw.ts */
