@@ -13,7 +13,8 @@
 - **Problema:** pedir pelo WhatsApp obriga o cliente a digitar item por item.
 - **Público:** quem compra na Garagem Lanches, pelo celular.
 - **Hipótese:** acreditamos que montar o pedido pronto no cardápio faz o cliente concluir a compra pelo WhatsApp. Saberemos quando o painel do GoatCounter mostrar, numa semana, o evento `pedido-enviado` em 30% ou mais das visitas.
-- **Métrica:** parcela das visitas com o evento `pedido-enviado` (toque em **Enviar no WhatsApp**), medido por GoatCounter (falta a conta, #7) — meta: 30% ou mais numa semana, decidida pelo coordenador em 10/11/2026 (D1), revisável pelo responsável (#16).
+- **Métrica:** parcela das visitas com o evento `pedido-enviado` (toque em **Enviar no WhatsApp**), medido por GoatCounter (falta a conta, #7) — meta: 30% ou mais numa semana, decidida pelo coordenador em 10/11/2026 (D1) e mantida pelo responsável em 25/12/2026.
+- **Natureza:** MVP de demonstração (decisão do responsável, 25/12/2026, #3): o WhatsApp é de teste, os preços são de exemplo, e o pedido não é preparado, entregue nem gravado em banco.
 
 ## Problema e hipótese
 
@@ -58,9 +59,9 @@
 | 1 | Manter o carrinho ao recarregar | Feito (PR #5) |
 | 2 | Remover de `docs/` o build que nada publica | Feito (PR #6) |
 | 3 | Forma de pagamento, troco e observação no pedido | Feito em 03/11 |
-| 4 | Confirmar com a loja o preço de R$ 2,00 por adicional e o WhatsApp | Com o responsável (#3); o código mantém os valores atuais e o aviso de "ilustrativo" |
+| 4 | Confirmar com a loja o preço de R$ 2,00 por adicional e o WhatsApp | Decidido em 25/12/2026 (#3): preços de exemplo e WhatsApp de teste, com aviso de demonstração na tela |
 | 5 | Coletar a métrica com o GoatCounter: sem cookies, evento `pedido-enviado`, meta de 30% dos acessos | Código pronto; falta a conta (#7) |
-| 6 | Testar um pedido real com a loja e confirmar a meta | Com o responsável (#16) |
+| 6 | Testar o fluxo com uma pessoa | Com o responsável (#16); a meta de 30% foi mantida em 25/12/2026 |
 | 7 | Proteger a `main` e publicar só com CI verde | Feito: ruleset com `build-and-test` e `e2e` (16/11/2026); a #21 fecha com o responsável |
 | 8 | axe e teclado no navegador | Feito no ciclo de 16/11/2026 (#18) |
 | 9 | Alvos de toque de 44×44 px no carrinho | Feito no ciclo de 16/11/2026 (#31) |

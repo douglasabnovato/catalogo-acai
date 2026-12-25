@@ -50,7 +50,7 @@ export const AcaiBuilderModal = ({ item, onClose, onAddToCart }: AcaiBuilderModa
             {STORE.freeToppings} acompanhamentos inclusos; a partir do {STORE.freeToppings + 1}º, {formatBRL(STORE.extraToppingCents)} cada.
           </p>
           <p className="text-[11px] text-amber-300 mt-1" role="note">
-            Valor dos adicionais ilustrativo, ainda não confirmado com a loja.
+            Valor dos adicionais ilustrativo: os preços deste site são de exemplo.
           </p>
         </div>
         <button
