@@ -7,7 +7,7 @@ import { type MenuItem, acaiToppings } from '../../../entities/menu/model/menu.d
 import { Dialog } from '../../../shared/ui/Dialog';
 import { STORE } from '../../../shared/config/store';
 import { formatBRL, toCents } from '../../../shared/lib/money';
-import { acaiPriceCents } from '../model/order';
+import { acaiPriceCents, extrasText } from '../model/order';
 
 interface AcaiBuilderModalProps {
   item: MenuItem;
@@ -34,7 +34,7 @@ export const AcaiBuilderModal = ({ item, onClose, onAddToCart }: AcaiBuilderModa
   const confirm = () => {
     const details = [
       `Acompanhamentos: ${selectedToppings.join(', ') || 'nenhum'}`,
-      extras > 0 ? `${extras} adicional(is)` : '',
+      extrasText(extras),
       hasWhey ? 'com whey' : '',
     ].filter(Boolean).join(' | ');
     onAddToCart({ name: item.name, unitCents: finalCents, details });
@@ -115,7 +115,7 @@ export const AcaiBuilderModal = ({ item, onClose, onAddToCart }: AcaiBuilderModa
         <div>
           <span className="text-xs text-zinc-400 block">Valor final</span>
           <span className="text-xl font-black text-brand-green font-mono" aria-live="polite">{formatBRL(finalCents)}</span>
-          {extras > 0 && <span className="text-[11px] text-zinc-400 block">inclui {extras} adicional(is)</span>}
+          {extras > 0 && <span className="text-[11px] text-zinc-400 block">inclui {extrasText(extras)}</span>}
         </div>
         <button
           type="button"
