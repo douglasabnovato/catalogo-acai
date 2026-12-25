@@ -86,7 +86,7 @@ Regra de dependência do FSD: `pages → features → entities → shared`, nunc
 
 ### ADR-004 — Documentação em `documentacao/`
 
-- **Decisão:** manter `docs/` como saída do build para o GitHub Pages (configuração atual do repositório) e usar `documentacao/` para os documentos.
+- **Decisão:** manter `docs/` como saída do build para o GitHub Pages (configuração da época; desde 30/10/2026 o Pages está desligado e a Vercel publica a mesma pasta) e usar `documentacao/` para os documentos.
 - **Consequência:** nada muda no deploy; os documentos não são apagados pelo build nem publicados no site.
 
 ### ADR-005 — Adicionais visíveis

@@ -1,6 +1,6 @@
 # Plano de ação — Garagem Lanches (catalogo-acai)
 
-> Histórico de 27/09/2026 no topo. O ciclo de 03/11/2026 está no fim deste arquivo.
+> **Registro histórico.** O estado de hoje está em [MVP.md](MVP.md). Tarefas de 27/09/2026 no topo. O ciclo de 03/11/2026 está no fim deste arquivo.
 
 | # | Prioridade | Tarefa | Defeito | Critério | Esforço | Status |
 |---|---|---|---|---|---|---|
