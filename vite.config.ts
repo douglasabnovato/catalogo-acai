@@ -1,5 +1,5 @@
 /*
- * vite.config.ts · build relativo (funciona em qualquer subcaminho do GitHub Pages) em docs/
+ * vite.config.ts · build com caminhos relativos em docs/, a pasta que a Vercel publica
  * e configuração dos testes com Vitest + jsdom.
  */
 /// <reference types="vitest/config" />

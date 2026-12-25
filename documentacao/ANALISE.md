@@ -1,5 +1,7 @@
 # Análise do projeto — Garagem Lanches (catalogo-acai)
 
+> **Registro histórico, de 27/09/2026.** Descreve o projeto naquela data; o que mudou depois não está aqui. O estado de hoje está em [MVP.md](MVP.md).
+
 > Data da análise: 27/09/2026 · Branch analisada: `main` · Grupo: **front-end com BaaS (Supabase)**
 >
 > Os documentos deste projeto ficam em `documentacao/` porque a pasta `docs/` é a saída do build publicada no GitHub Pages (o Vite apaga o conteúdo dela a cada build).

@@ -57,21 +57,21 @@ Este projeto foi construído utilizando tecnologias modernas de desenvolvimento 
 * **Lucide React** (Biblioteca de ícones modernos)
 * **Supabase** (Banco de dados relacional e políticas de segurança RLS)
 * **Vitest** + **Testing Library** (40 testes de regras e tela)
-* **Playwright** + **axe** (28 testes no navegador: fluxo, falhas, acessibilidade e alvos de toque)
+* **Playwright** + **axe** (31 testes no navegador: fluxo, falhas, acessibilidade, alvos de toque e publicação)
 
 ---
 
 ## ▶️ Como executar
 
 ```bash
-npm install
-cp .env.example .env     # preencha VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY (opcional)
+npm ci
+cp -n .env.example .env  # preencha VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY (opcional)
 npm run dev              # http://localhost:5173
 npm run lint
 npm test                 # 40 testes Vitest
 npm run build            # gera o build em docs/
 npx playwright install chromium   # só na primeira vez
-npm run test:e2e         # 28 testes Playwright sobre o build (porta 4182; outra com PW_PORT)
+npm run test:e2e         # 31 testes Playwright sobre o build (porta 4182; outra com PW_PORT)
 ```
 
 O `@axe-core/playwright` exige Node 22.12 ou mais novo.
@@ -90,7 +90,7 @@ Rode [documentacao/supabase-orders.sql](./documentacao/supabase-orders.sql) no S
 
 ### Publicação
 
-O site está na Vercel, com o build definido no `vercel.json`. O GitHub Pages está desligado. Detalhes em [documentacao/DEPLOY.md](documentacao/DEPLOY.md).
+O site está na Vercel, com o build, o cache e os cabeçalhos definidos no `vercel.json`. O GitHub Pages está desligado. Detalhes em [documentacao/DEPLOY.md](documentacao/DEPLOY.md).
 
 **Demonstração:** https://catalogo-acai.vercel.app
 
@@ -117,10 +117,11 @@ O site está na Vercel, com o build definido no `vercel.json`. O GitHub Pages es
 
 ## Estado e próximos passos (estado da `main` conferido em 12/12/2026: sprint de 19/11/2026 pelo PR #52; depois #60, #63 e #66)
 
-No ar em https://catalogo-acai.vercel.app (`curl -sI` → HTTP 200 em 12/12/2026). Nível Vitrine (N2): 10 de 12 critérios atendidos, Finalizado: não. Faltam a conta do GoatCounter (#7, do responsável) e uma decisão sobre os 2 alertas abertos do Dependabot, ambos de desenvolvimento: o nº 23 (`minimatch`, baixo, desde 06/12/2026) e o nº 24 (`cross-spawn` 7.0.6, alto, desde 10/12/2026, corrigido na 7.1.0). Antes, alertas abertos: 0 em 18/11/2026 (os 16 de 16/11/2026 foram corrigidos pelos PRs #45 e #47, já na `main`). A `main` exige os jobs `build-and-test` e `e2e` verdes.
+No ar em https://catalogo-acai.vercel.app (`curl -sI` → HTTP 200 em 12/12/2026). Nível Vitrine (N2): 10 de 12 critérios atendidos, Finalizado: não. Faltam a conta do GoatCounter (#7, do responsável) e a chegada à `main` da correção dos 3 alertas abertos do Dependabot em 25/12/2026, todos de desenvolvimento, já corrigidos no `package-lock.json`: o nº 23 (`minimatch`, baixo, desde 06/12/2026), o nº 24 (`cross-spawn` 7.0.6, alto, desde 10/12/2026, corrigido na 7.1.0) e o nº 25 (`cross-spawn`, alto, desde 13/12/2026, corrigido na 7.1.1). Antes, alertas abertos: 0 em 18/11/2026 (os 16 de 16/11/2026 foram corrigidos pelos PRs #45 e #47, já na `main`). A `main` exige os jobs `build-and-test` e `e2e` verdes.
 
 **O que foi feito**
 
+- Cartão com título, descrição e imagem ao compartilhar o link, cache longo só nos arquivos com hash no nome e cabeçalhos básicos de segurança, com teste em `e2e/publicacao.pw.ts` (25/12/2026). Valem no site depois da publicação.
 - Com um diálogo aberto, o cardápio atrás dele fica inerte (`inert`): sem foco e fora da árvore de acessibilidade. O axe passa a contar os itens que não decide sozinho (`incomplete`), com o contraste medido no teste (ciclo de 18/11/2026, #34; na sprint-19 pelo PR #51, na `main` desde 19/11/2026).
 - Capturas do site publicado no topo do README: cardápio a 375 px e checkout a 1280 px, com dados fictícios (#53).
 - Link do site no topo do README (#56, PR #67, na sprint de 11/12/2026).
@@ -142,7 +143,7 @@ No ar em https://catalogo-acai.vercel.app (`curl -sI` → HTTP 200 em 12/12/2026
 
 - Do responsável: fechar a #32 (alertas ligados, 0 abertos em 18/11/2026) e a #21 (proteção da `main` com `build-and-test` e `e2e`), criar a conta do GoatCounter com o código `douglasabnovato` (#7), confirmar o preço dos adicionais e o WhatsApp da loja (#3), fazer um pedido real e revisar a meta de 30% (#16) e decidir os PRs do Dependabot de versão maior (#50).
 - Do código (próximos passos): Lighthouse no CI com orçamento de LCP (#19). Em 12/12/2026 há 2 issues `proximo-passo` abertas, a #19 e a #53, que fecha quando a sprint chegar à `main`.
-- Com o responsável: decidir os alertas nº 23 (`minimatch`, 11.0.10) e nº 24 (`cross-spawn`, 7.1.0) do Dependabot: atualizar o `package-lock.json` ou registrar numa ADR.
+- Com o responsável: levar à `main` a correção dos alertas nº 23 (`minimatch` 11.0.10), nº 24 e nº 25 (`cross-spawn` 7.1.2). Eles fecham no GitHub nesse momento.
 
 **Onde está a documentação**
 

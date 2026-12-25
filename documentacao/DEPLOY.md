@@ -9,6 +9,8 @@
 | Código | branch `main` | Só por PR, com os jobs `build-and-test` e `e2e` verdes (ruleset `principal-protegida`) |
 | Build | Vercel, a cada push na `main` | Automático |
 | Configuração do build | `vercel.json` no repositório: `npm ci`, `npm run build`, saída em `docs/` | Agente, por PR |
+| Cache e cabeçalhos | `vercel.json`: um ano em `/assets/` (o nome muda a cada build); o resto é conferido a cada visita. `nosniff`, `Referrer-Policy` e `X-Frame-Options: DENY` em tudo | Agente, por PR |
+| Cartão do link | `index.html` (Open Graph) e `public/cartao.jpg`, 1200×630. O endereço é fixo: se o domínio mudar, trocar no `index.html` | Agente, por PR |
 | Conta, projeto e domínio da Vercel | Painel da Vercel | Só o responsável |
 | Supabase | Desligado no MVP (seção 3 do `MVP.md`) | Só o responsável |
 | GoatCounter | Código `douglasabnovato`, carregado só no site publicado | Conta do responsável (#7) |
@@ -22,6 +24,19 @@ O `vercel.json` repete o que a tela de Settings da Vercel já usava: pasta de sa
 1. Abrir https://vercel.com e entrar no projeto `catalogo-acai`.
 2. Aba **Deployments**: o último deploy de **Production** deve ser o commit do merge, com estado **Ready**.
 3. Abrir https://catalogo-acai.vercel.app no celular: o cardápio aparece, e os botões de quantidade do carrinho estão maiores (44×44 px).
+
+4. Conferir o cache e os cabeçalhos (Git Bash):
+
+   ```bash
+   curl -sI https://catalogo-acai.vercel.app | grep -iE "nosniff|referrer|frame"
+   ```
+
+   ```bash
+   curl -sI "https://catalogo-acai.vercel.app/$(curl -s https://catalogo-acai.vercel.app | grep -oE 'assets/[^"]+\.js')" | grep -i cache-control
+   ```
+
+   Esperado: as 3 linhas de segurança e `max-age=31536000, immutable`.
+5. Mandar o link para si mesmo no WhatsApp: aparece o cartão com a imagem. O WhatsApp guarda o cartão antigo por um tempo; `?v=2` no fim do link força a leitura nova.
 
 ### 2. Se o deploy falhar
 
