@@ -13,10 +13,12 @@
 
 **No ar:** [catalogo-acai.vercel.app](https://catalogo-acai.vercel.app). Escolha os lanches, monte o seu açaí em camadas e envie o pedido pelo WhatsApp.
 
-<img src="./documentacao/imagens/cardapio-375.jpg" width="240" alt="Cardápio no celular, a 375 px: logo da Garagem Lanches, abas de categoria (Todos, Açaís, Salgados), campo de busca e os cards do Açaí 300ml, 400ml e 500ml com preço e o botão Montar copo">
-<img src="./documentacao/imagens/checkout-1280.jpg" width="520" alt="Checkout aberto no computador, a 1280 px: diálogo Seu pedido com 1 Esfirra Carne, total de R$ 9,50, nome e telefone fictícios preenchidos, Retirada no balcão e Pix selecionados">
+<img src="./documentacao/imagens/cardapio-computador-2026-12-26.jpg" width="520" alt="Cardápio no computador: abas de categoria, aviso de site de demonstração, busca e os açaís de 300, 400, 500 e 700 ml com preço e o botão Montar copo">
+<img src="./documentacao/imagens/cardapio-celular-2026-12-26.jpg" width="200" alt="Cardápio no celular, a 375 px: abas de categoria, aviso de demonstração, busca e os primeiros açaís">
 
-*Capturas do site publicado em 12/12/2026, com dados fictícios.*
+<img src="./documentacao/imagens/checkout-computador-2026-12-26.jpg" width="520" alt="Checkout no computador: Seu pedido com 1 Esfirra Frango com Catupiry, total de R$ 9,50, campos de nome, telefone e endereço vazios e Pix selecionado">
+
+*Capturas do site no ar em 26/12/2026, com preços de exemplo. Nenhum pedido foi enviado.*
 
 </div>
 
