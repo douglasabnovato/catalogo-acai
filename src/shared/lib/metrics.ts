@@ -8,6 +8,9 @@ declare global {
 /* Conta única do portfólio (decisão D5 de 10/11/2026); VITE_GOATCOUNTER_CODE troca, se preciso */
 export const CODIGO_PORTFOLIO = 'douglasabnovato';
 
+/* Vários sites usam a mesma conta: o nome do projeto na frente separa as visitas no painel */
+export const PROJETO = 'catalogo-acai';
+
 interface Ambiente { producao: boolean; hostname: string; automatizado: boolean }
 
 const ambienteAtual = (): Ambiente => ({
@@ -29,13 +32,15 @@ export function loadMetrics(code: string | undefined = import.meta.env.VITE_GOAT
   script.async = true;
   script.src = 'https://gc.zgo.at/count.js';
   script.dataset.goatcounter = `https://${code}.goatcounter.com/count`;
+  script.dataset.goatcounterSettings = JSON.stringify({ path: `/${PROJETO}${location.pathname}` });
   document.head.appendChild(script);
 }
 
-/* Registra um evento; falha ou bloqueio da medição nunca atrapalha o uso */
+/* Registra um evento com o nome do projeto na frente; falha ou bloqueio da medição nunca atrapalha o uso */
 export function trackEvent(name: string): void {
+  const path = `${PROJETO}/${name}`;
   try {
-    window.goatcounter?.count({ path: name, title: name, event: true });
+    window.goatcounter?.count({ path, title: path, event: true });
   } catch {
     /* A medição é opcional */
   }

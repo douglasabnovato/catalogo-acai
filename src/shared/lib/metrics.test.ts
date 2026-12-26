@@ -8,11 +8,11 @@ afterEach(() => {
 });
 
 describe('metrics', () => {
-  it('envia só o nome do evento', () => {
+  it('envia só o nome do projeto e do evento', () => {
     const count = vi.fn();
     window.goatcounter = { count };
     trackEvent('evento');
-    expect(count).toHaveBeenCalledWith({ path: 'evento', title: 'evento', event: true });
+    expect(count).toHaveBeenCalledWith({ path: 'catalogo-acai/evento', title: 'catalogo-acai/evento', event: true });
   });
 
   it('não quebra sem o contador ou com erro nele', () => {
@@ -27,6 +27,8 @@ describe('metrics', () => {
     expect(document.querySelector('script')).toBeNull();
     loadMetrics('minha-conta');
     expect(document.querySelector('script')?.dataset.goatcounter).toBe('https://minha-conta.goatcounter.com/count');
+    // A visita leva o nome do projeto: sem ele, todos os sites na raiz do domínio somam em "/"
+    expect(JSON.parse(document.querySelector('script')?.dataset.goatcounterSettings ?? '{}')).toEqual({ path: '/catalogo-acai/' });
   });
 
   it('usa o código do portfólio e só mede no site publicado', () => {

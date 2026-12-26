@@ -6,6 +6,7 @@ import { useEffect, useReducer, useRef, useState, type FormEvent } from 'react';
 import { ShoppingBag, Utensils, Sparkles, PhoneCall, Check, ChevronRight, Flame, Coffee, Sandwich, Star, Home, PartyPopper, Minus, Plus, Search, Trash2 } from 'lucide-react';
 import { menuData, type MenuItem } from '../../entities/menu/model/menu.data';
 import { searchMenu } from '../../entities/menu/model/search';
+import { ItemArt } from '../../entities/menu/ui/ItemArt';
 import { cartReducer, cartTotal, cartCount, loadCart, saveCart } from '../../entities/cart/model/cart';
 import { AcaiBuilderModal } from '../../features/order/ui/AcaiBuilderModal';
 import { buildWhatsAppMessage, validateCheckout, whatsAppUrl, phoneDigits, PAYMENT_LABELS, NOTES_MAX, type CheckoutErrors, type CheckoutForm, type PaymentMethod } from '../../features/order/model/order';
@@ -82,6 +83,10 @@ export const CardapioPage = () => {
   useEffect(() => saveCart(cart), [cart]);
 
   const filteredItems = searchMenu(menuData, activeCategory, searchTerm);
+  /* Um bloco com título por categoria, na ordem dos botões do topo (#77) */
+  const groups = CATEGORIES
+    .map((category) => ({ ...category, items: filteredItems.filter((item) => item.category === category.id) }))
+    .filter((group) => group.items.length > 0);
   const searching = searchTerm.trim() !== '';
   const activeLabel = CATEGORIES.find((category) => category.id === activeCategory)?.label ?? 'Todos';
 
@@ -198,7 +203,6 @@ export const CardapioPage = () => {
         <p className="mb-4 rounded-2xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-xs text-amber-100">
           <strong>Site de demonstração.</strong> Os preços são de exemplo, e o pedido não é preparado nem entregue.
         </p>
-        <h2 className="sr-only">Produtos</h2>
         {/* Busca por nome (#17): rótulo visível, ignora maiúsculas e acentos, respeita a categoria ativa */}
         <div role="search" className="mb-4">
           <label htmlFor="busca-cardapio" className="text-xs font-bold text-zinc-300 uppercase tracking-wider block mb-1">Buscar no cardápio</label>
@@ -232,38 +236,39 @@ export const CardapioPage = () => {
             </button>
           </div>
         )}
-        <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {filteredItems.map((item) => (
-            <li key={item.id} className="bg-zinc-900/60 border border-zinc-800/80 hover:border-zinc-700 rounded-3xl p-5 transition-all flex flex-col justify-between">
-              <div>
-                <div className="flex justify-between items-start gap-4">
-                  <h3 className="text-base font-bold text-white">{item.name}</h3>
-                  <span className="font-mono text-sm font-black text-amber-400 bg-amber-400/10 px-2.5 py-1 rounded-xl whitespace-nowrap">
-                    {formatBRL(toCents(item.price))}
-                  </span>
-                </div>
-                {item.description && <p className="text-xs text-zinc-400 mt-2 leading-relaxed">{item.description}</p>}
-              </div>
-              <div className="pt-4 mt-4 border-t border-zinc-800/60 flex items-center justify-between">
-                <span className="text-[11px] uppercase tracking-wider text-zinc-400 font-bold">
-                  {item.category === 'acai' ? 'Monte do seu jeito' : 'Sem montagem'}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => handleQuickAdd(item)}
-                  aria-label={`${item.category === 'acai' ? 'Montar copo' : 'Adicionar'}: ${item.name}`}
-                  className={`px-4 py-2 rounded-2xl text-xs font-bold transition-all flex items-center gap-1.5 ${item.category === 'acai'
-                    ? 'bg-purple-950/80 border border-purple-400/60 text-purple-100 hover:bg-purple-900'
-                    : 'bg-emerald-400 hover:bg-emerald-300 text-zinc-950'
-                    }`}
-                >
-                  <Sparkles size={14} aria-hidden="true" />
-                  {item.category === 'acai' ? 'Montar copo' : 'Adicionar'}
-                </button>
-              </div>
-            </li>
-          ))}
-        </ul>
+        {groups.map((group) => (
+          <section key={group.id} aria-labelledby={`categoria-${group.id}`} className="mb-8">
+            <h2 id={`categoria-${group.id}`} className="text-xl font-black text-white mb-3">{group.label}</h2>
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {group.items.map((item) => (
+                <li key={item.id} className="bg-zinc-900/60 border border-zinc-800/80 hover:border-zinc-700 rounded-3xl p-3 sm:p-4 transition-all flex gap-3 sm:gap-4">
+                  <ItemArt item={item} />
+                  <div className="min-w-0 flex-1 flex flex-col">
+                    <h3 className="text-base font-bold text-white leading-snug">{item.name}</h3>
+                    {item.description && <p className="text-sm text-zinc-300 mt-1 leading-relaxed">{item.description}</p>}
+                    <div className="mt-auto pt-3 flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono text-base font-black text-amber-400 whitespace-nowrap">
+                        {formatBRL(toCents(item.price))}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleQuickAdd(item)}
+                        aria-label={`${item.category === 'acai' ? 'Montar copo' : 'Adicionar'}: ${item.name}`}
+                        className={`min-h-11 px-3 sm:px-4 py-2 rounded-2xl text-sm font-bold transition-all flex items-center gap-1.5 ${item.category === 'acai'
+                          ? 'bg-purple-950/80 border border-purple-400/60 text-purple-100 hover:bg-purple-900'
+                          : 'bg-emerald-400 hover:bg-emerald-300 text-zinc-950'
+                          }`}
+                      >
+                        {item.category === 'acai' ? <Sparkles size={14} aria-hidden="true" /> : <Plus size={14} aria-hidden="true" />}
+                        {item.category === 'acai' ? 'Montar copo' : 'Adicionar'}
+                      </button>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </main>
 
       {selectedAcai && <AcaiBuilderModal item={selectedAcai} onClose={() => setSelectedAcai(null)} onAddToCart={addToCart} />}

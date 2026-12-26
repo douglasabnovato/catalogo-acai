@@ -12,15 +12,15 @@
 
 - **Problema:** pedir pelo WhatsApp obriga o cliente a digitar item por item.
 - **Público:** quem compra na Garagem Lanches, pelo celular.
-- **Hipótese:** acreditamos que montar o pedido pronto no cardápio faz o cliente concluir a compra pelo WhatsApp. Saberemos quando o painel do GoatCounter mostrar, numa semana, o evento `pedido-enviado` em 30% ou mais das visitas.
-- **Métrica:** parcela das visitas com o evento `pedido-enviado` (toque em **Enviar no WhatsApp**), medido por GoatCounter (falta a conta, #7) — meta: 30% ou mais numa semana, decidida pelo coordenador em 10/11/2026 (D1) e mantida pelo responsável em 25/12/2026.
+- **Hipótese:** acreditamos que montar o pedido pronto no cardápio faz o cliente concluir a compra pelo WhatsApp. Saberemos quando o painel do GoatCounter mostrar, numa semana, o evento `catalogo-acai/pedido-enviado` em 30% ou mais das visitas.
+- **Métrica:** parcela das visitas com o evento `catalogo-acai/pedido-enviado` (toque em **Enviar no WhatsApp**), medido por GoatCounter (falta a conta, #7) — meta: 30% ou mais numa semana, decidida pelo coordenador em 10/11/2026 (D1) e mantida pelo responsável em 25/12/2026.
 - **Natureza:** MVP de demonstração (decisão do responsável, 25/12/2026, #3): o WhatsApp é de teste, os preços são de exemplo, e o pedido não é preparado, entregue nem gravado em banco.
 
 ## Problema e hipótese
 
 **Problema e público:** Quem compra na Garagem Lanches monta o pedido no celular e o envia pronto pelo WhatsApp, sem digitar item por item.
 
-**Hipótese:** Acreditamos que montar o pedido pronto no cardápio faz o cliente concluir a compra pelo WhatsApp. **Meta:** pelo menos 30% de quem abre o cardápio toca em **Enviar no WhatsApp**. **Saberemos quando** o painel do GoatCounter mostrar, numa semana, o evento `pedido-enviado` em 30% ou mais das visitas. Meta decidida pelo coordenador em 10/11/2026 (decisão D1), revisável pelo responsável (#16).
+**Hipótese:** Acreditamos que montar o pedido pronto no cardápio faz o cliente concluir a compra pelo WhatsApp. **Meta:** pelo menos 30% de quem abre o cardápio toca em **Enviar no WhatsApp**. **Saberemos quando** o painel do GoatCounter mostrar, numa semana, o evento `catalogo-acai/pedido-enviado` em 30% ou mais das visitas. Meta decidida pelo coordenador em 10/11/2026 (decisão D1), revisável pelo responsável (#16).
 
 ## 1. Critérios
 

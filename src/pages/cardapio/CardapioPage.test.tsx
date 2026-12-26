@@ -69,7 +69,7 @@ describe('CardapioPage', () => {
     await user.click(within(dialog).getByRole('button', { name: /Enviar no WhatsApp/ }));
 
     expect(window.open).toHaveBeenCalledTimes(1);
-    expect(count).toHaveBeenCalledWith({ path: 'pedido-enviado', title: 'pedido-enviado', event: true });
+    expect(count).toHaveBeenCalledWith({ path: 'catalogo-acai/pedido-enviado', title: 'catalogo-acai/pedido-enviado', event: true });
     const url = decodeURIComponent(String(vi.mocked(window.open).mock.calls[0][0]));
     expect(url).toContain('1x *Esfirra Carne*');
     expect(screen.getByRole('dialog', { name: 'Pedido pronto para envio!' })).toBeInTheDocument();
