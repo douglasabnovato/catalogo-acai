@@ -78,3 +78,14 @@ test('campo de busca e "Limpar a busca" com 44 px de altura', async ({ page }) =
   expect(limpar.largura).toBeGreaterThanOrEqual(MINIMO);
 });
 
+/* Celular mais estreito e letra reserva larga (Verdana no Windows, DejaVu no Linux): nada passa da borda, nem uma palavra comprida que volta na mensagem */
+test('a 320 px, com letra larga, a página e a busca sem resultado não rolam para o lado', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('./');
+  await page.addStyleTag({ content: '* { font-family: Verdana, "DejaVu Sans" !important; }' });
+  const sobra = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(await sobra()).toBe(0);
+  await page.getByRole('searchbox', { name: 'Buscar no cardápio' }).fill('palavra'.repeat(8));
+  await expect(page.getByText(/Nada com/)).toBeVisible();
+  expect(await sobra()).toBe(0);
+});

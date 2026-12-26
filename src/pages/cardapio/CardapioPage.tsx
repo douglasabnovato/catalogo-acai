@@ -228,7 +228,7 @@ export const CardapioPage = () => {
         {searching && filteredItems.length === 0 && (
           <div className="bg-zinc-900/60 border border-zinc-800/80 rounded-3xl p-5 text-center space-y-3">
             <p className="text-sm font-bold text-white">Nenhum produto encontrado</p>
-            <p className="text-xs text-zinc-400">
+            <p className="text-xs text-zinc-400 break-words">
               Nada com “{searchTerm.trim()}”{activeCategory === 'all' ? '' : ` em ${activeLabel}`}.
             </p>
             <button type="button" onClick={clearSearch} className="min-h-11 bg-amber-400 hover:bg-amber-500 text-zinc-950 px-5 py-3 rounded-2xl text-xs font-black transition-all">
