@@ -104,7 +104,7 @@ O site está na Vercel, com o build, o cache e os cabeçalhos definidos no `verc
 |---|---|
 | [documentacao/ANALISE.md](./documentacao/ANALISE.md) | Requisitos, diagnóstico, rubrica e BDD |
 | [documentacao/ARQUITETURA.md](./documentacao/ARQUITETURA.md) | C4, FSD, modelo de dados e ADRs |
-| [documentacao/MVP.md](./documentacao/MVP.md) | Estado do MVP: 10 de 12 critérios, N2, Finalizado: não |
+| [documentacao/MVP.md](./documentacao/MVP.md) | Estado do MVP: 11 de 12 critérios, N2, Finalizado: sim |
 | [documentacao/PLANO-DE-ACAO.md](./documentacao/PLANO-DE-ACAO.md) | Tarefas de 27/09/2026 e ciclos de 03/11 e 16/11/2026 (pesquisa, produto e engenharia) |
 | [documentacao/DEPLOY.md](./documentacao/DEPLOY.md) | Publicação na Vercel e passo a passo do responsável |
 | [documentacao/AVALIACAO.md](./documentacao/AVALIACAO.md) | Evidências e achados de 30/10/2026 |
@@ -119,7 +119,7 @@ O site está na Vercel, com o build, o cache e os cabeçalhos definidos no `verc
 
 ## Estado e próximos passos (estado da `main` conferido em 12/12/2026: sprint de 19/11/2026 pelo PR #52; depois #60, #63 e #66)
 
-No ar em https://catalogo-acai.vercel.app (`curl -sI` → HTTP 200 em 12/12/2026). Nível Vitrine (N2): 10 de 12 critérios atendidos, Finalizado: não. Faltam a conta do GoatCounter (#7, do responsável) e a chegada à `main` da correção dos 3 alertas abertos do Dependabot em 25/12/2026, todos de desenvolvimento, já corrigidos no `package-lock.json`: o nº 23 (`minimatch`, baixo, desde 06/12/2026), o nº 24 (`cross-spawn` 7.0.6, alto, desde 10/12/2026, corrigido na 7.1.0) e o nº 25 (`cross-spawn`, alto, desde 13/12/2026, corrigido na 7.1.1). Antes, alertas abertos: 0 em 18/11/2026 (os 16 de 16/11/2026 foram corrigidos pelos PRs #45 e #47, já na `main`). A `main` exige os jobs `build-and-test` e `e2e` verdes.
+No ar em https://catalogo-acai.vercel.app (`curl -sI` → HTTP 200 em 12/12/2026). Nível Vitrine (N2): 11 de 12 critérios atendidos, Finalizado: sim. Falta, com o responsável, conferir visitas no painel do GoatCounter, cuja conta responde desde 25/12 (#7). Alertas do Dependabot abertos: 0 em 26/12/2026. A correção dos 3 de 25/12/2026, todos de desenvolvimento, chegou à `main`: o nº 23 (`minimatch`, baixo, desde 06/12/2026), o nº 24 (`cross-spawn` 7.0.6, alto, desde 10/12/2026, corrigido na 7.1.0) e o nº 25 (`cross-spawn`, alto, desde 13/12/2026, corrigido na 7.1.1). Antes, alertas abertos: 0 em 18/11/2026 (os 16 de 16/11/2026 foram corrigidos pelos PRs #45 e #47, já na `main`). A `main` exige os jobs `build-and-test` e `e2e` verdes.
 
 **O que foi feito**
 
