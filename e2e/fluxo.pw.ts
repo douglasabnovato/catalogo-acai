@@ -7,12 +7,12 @@ test.beforeEach(async ({ context }) => {
   await context.route('https://api.whatsapp.com/**', (r) => r.fulfill({ contentType: 'text/html', body: '<title>WhatsApp</title>' }));
 });
 
-async function montarEEnviar(page: Page) {
+async function montarEEnviar(page: Page, telefone = '(11) 90000-0000') {
   await page.getByRole('button', { name: 'Adicionar: Esfirra Carne' }).click();
   await page.getByRole('button', { name: /Ver pedido/ }).click();
   const pedido = page.getByRole('dialog', { name: 'Seu pedido' });
   await pedido.getByLabel(/Seu nome/).fill('Pessoa Teste');
-  await pedido.getByLabel(/WhatsApp/).fill('(11) 90000-0000');
+  await pedido.getByLabel(/WhatsApp/).fill(telefone);
   await pedido.getByRole('button', { name: 'Retirada no balcão' }).click();
   const [aba] = await Promise.all([
     page.context().waitForEvent('page'),
@@ -30,6 +30,13 @@ test('monta o pedido e abre o WhatsApp com os itens', async ({ page }) => {
   expect(/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(texto)).toBe(true);
   expect(texto.includes('1x *Esfirra Carne*')).toBe(true);
   await expect(page.getByRole('dialog', { name: 'Pedido pronto para envio!' })).toBeVisible();
+});
+
+test('o telefone com +55 é aceito e sai sem o código do país', async ({ page }) => {
+  await page.goto('./');
+  const aba = await montarEEnviar(page, '+55 11 90000-0000');
+  await aba.waitForLoadState();
+  expect(decodeURIComponent(aba.url()).replace(/\+/g, ' ').includes('*WhatsApp:* (11) 90000-0000')).toBe(true);
 });
 
 test('o valor dos adicionais aparece como ilustrativo', async ({ page }) => {

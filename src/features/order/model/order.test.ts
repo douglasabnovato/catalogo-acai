@@ -26,6 +26,12 @@ describe('formatPhone', () => {
     for (const typed of ['32999990000', ' 32 99999 0000 ', '(32) 99999-0000']) expect(formatPhone(typed)).toBe('(32) 99999-0000');
     expect(formatPhone('3233330000')).toBe('(32) 3333-0000');
   });
+  it('tira o 55 do Brasil e guarda o 55 que é DDD', () => {
+    for (const typed of ['+55 32 99999-0000', '+55 (32) 99999-0000', '5532999990000', '(+55) 32 99999-0000']) expect(formatPhone(typed)).toBe('(32) 99999-0000');
+    expect(formatPhone('+55 32 3333-0000')).toBe('(32) 3333-0000');
+    for (const typed of ['55 99999-0000', '+55 55 99999-0000', '5555999990000']) expect(formatPhone(typed)).toBe('(55) 99999-0000');
+    expect(formatPhone('55 3333-0000')).toBe('(55) 3333-0000');
+  });
   it('não mexe no que não tem DDD e número completos', () => {
     expect(formatPhone(' 99990000 ')).toBe('99990000');
   });
@@ -35,6 +41,11 @@ describe('validateCheckout', () => {
   it('exige nome, telefone com DDD e endereço na entrega', () => {
     const errors = validateCheckout({ name: 'Jo', phone: '9999', deliveryType: 'delivery', address: '' });
     expect(Object.keys(errors).sort()).toEqual(['address', 'name', 'phone']);
+  });
+  it('aceita o telefone com +55 e recusa o curto, o longo e o que tem +55 mas não tem DDD', () => {
+    const errorOf = (phone: string) => validateCheckout({ name: 'Ana Lima', phone, deliveryType: 'retirada', address: '' }).phone;
+    for (const typed of ['+55 32 99999-0000', '5532999990000', '553233330000', '55 99999-0000', '+55 55 3333-0000']) expect(errorOf(typed)).toBeUndefined();
+    for (const typed of ['99999-0000', '+55 99999-0000', '+55 32 99999-00001', '55', '32999990000111', '(55) 99999-00001']) expect(errorOf(typed)).toContain('com DDD');
   });
   it('dispensa endereço na retirada', () => {
     expect(validateCheckout({ name: 'Ana Lima', phone: '(32) 99999-0000', deliveryType: 'retirada', address: '' })).toEqual({});
