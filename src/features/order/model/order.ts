@@ -50,9 +50,12 @@ export function extrasText(extras: number): string {
   return `${extras} ${extras === 1 ? 'adicional' : 'adicionais'} (${formatBRL(extras * STORE.extraToppingCents)})`;
 }
 
-/* Mantém só os dígitos do telefone. */
+/* Mantém só os dígitos do telefone, sem o 55 do Brasil. Sem o "+", o 55 só sai quando sobra um celular ou fixo
+   com DDD: em (55) 99999-0000 ele é o DDD, e um dígito a mais continua sendo erro. */
 export function phoneDigits(phone: string): string {
-  return phone.replace(/\D/g, '');
+  const digits = phone.replace(/\D/g, '');
+  const withCountry = /^\D*\+\s*55/.test(phone) || /^55\d{2}(9\d{8}|[2-5]\d{7})$/.test(digits);
+  return withCountry ? digits.slice(2) : digits;
 }
 
 /* Telefone com DDD para leitura: (32) 99999-0000 ou (32) 3333-0000; fora de 10 ou 11 dígitos, devolve como veio. */

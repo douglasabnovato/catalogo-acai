@@ -33,6 +33,36 @@ test('o link compartilhado tem título, descrição e imagem no tamanho declarad
   expect(tamanho).toEqual([await meta('image:width'), await meta('image:height')]);
 });
 
+test('os ícones da aba e do atalho existem, no tamanho certo e com o fundo amarelo da marca até a borda', async ({ page }) => {
+  await page.goto('./');
+  const icones = [
+    { link: 'link[rel="icon"][type="image/svg+xml"]', tipo: 'image/svg+xml', lado: 16 },
+    { link: 'link[rel="icon"][type="image/png"]', tipo: 'image/png', lado: 32 },
+    { link: 'link[rel="apple-touch-icon"]', tipo: 'image/png', lado: 180 },
+  ];
+  for (const { link, tipo, lado } of icones) {
+    const caminho = new URL((await page.locator(link).getAttribute('href')) ?? '', page.url()).pathname;
+    const resposta = await page.request.get(caminho);
+    expect(resposta.headers()['content-type']).toContain(tipo);
+    const medido = await page.evaluate(async ({ src, n }) => {
+      const img = new Image();
+      img.src = src;
+      await img.decode();
+      const tela = document.createElement('canvas');
+      tela.width = tela.height = n;
+      const c = tela.getContext('2d');
+      if (!c) throw new Error('sem canvas');
+      c.drawImage(img, 0, 0, n, n);
+      const cor = (x: number, y: number) => [...c.getImageData(x, y, 1, 1).data].join();
+      const u = n - 1;
+      return { largura: img.naturalWidth, altura: img.naturalHeight, cantos: [cor(0, 0), cor(u, 0), cor(0, u), cor(u, u)] };
+    }, { src: caminho, n: lado });
+    /* #ffc72c sem transparência nos 4 cantos: o iPhone arredonda sozinho */
+    expect(medido.cantos, caminho).toEqual(Array(4).fill('255,199,44,255'));
+    if (tipo === 'image/png') expect([medido.largura, medido.altura], caminho).toEqual([lado, lado]);
+  }
+});
+
 test('só os arquivos com hash no nome ficam guardados no navegador', async ({ page }) => {
   await page.goto('./');
   const arquivos = await page.evaluate(() =>
@@ -43,7 +73,7 @@ test('só os arquivos com hash no nome ficam guardados no navegador', async ({ p
     expect(caminho).toMatch(/^\/assets\/.+-[\w-]{8}\.(js|css)$/);
     expect(cabecalhos(caminho)['Cache-Control']).toBe('public, max-age=31536000, immutable');
   }
-  for (const caminho of ['/', '/index.html', '/favicon.svg', '/cartao.jpg']) {
+  for (const caminho of ['/', '/index.html', '/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png', '/cartao.jpg']) {
     expect(cabecalhos(caminho)['Cache-Control']).toBeUndefined();
   }
 });
