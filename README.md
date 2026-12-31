@@ -20,6 +20,11 @@
 
 *Capturas do site no ar em 26/12/2026, com preços de exemplo. Nenhum pedido foi enviado.*
 
+<img src="./documentacao/imagens/aba-do-navegador-2026-12-31.png" width="444" alt="Aba do navegador com o G preto no quadrado amarelo ao lado do título Garagem Lanches, no tema claro e no tema escuro do Chrome">
+<img src="./public/apple-touch-icon.png" width="90" alt="Ícone do atalho no iPhone: G preto sobre quadrado amarelo cheio">
+
+*Ícone da aba no site no ar em 31/12/2026, no Chrome claro e no escuro. Ao lado, o arquivo do atalho do iPhone (180 × 180 px), ainda sem conferência num aparelho.*
+
 </div>
 
 ---
