@@ -169,8 +169,7 @@ export const CardapioPage = () => {
             rel="noreferrer"
             className="bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 p-2.5 rounded-2xl text-emerald-400 transition-all flex items-center gap-2 text-xs font-bold"
           >
-            <PhoneCall size={16} aria-hidden="true" /> <span className="hidden sm:inline">Suporte</span>
-            <span className="sr-only sm:hidden">Falar com a loja no WhatsApp</span>
+            <PhoneCall size={16} aria-hidden="true" /> <span className="sr-only sm:not-sr-only">Falar com a loja no WhatsApp</span>
           </a>
         </div>
       </header>
@@ -305,14 +304,15 @@ export const CardapioPage = () => {
             {cart.length === 0 && <p className="text-xs text-zinc-400">Seu pedido está vazio.</p>}
             <ul className="space-y-3 text-xs">
               {cart.map((line) => (
-                <li key={line.key} className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
+                <li key={line.key} className="flex flex-wrap items-start justify-between gap-3">
+                  {/* Base de 10rem: sem espaço para o texto, os botões descem uma linha em vez de cobrir os acompanhamentos */}
+                  <div className="min-w-0 grow basis-40 break-words">
                     <p className="text-zinc-100 font-bold">{line.name}</p>
                     {line.details && <p className="text-zinc-400">{line.details}</p>}
                     <p className="font-mono text-amber-400">{formatBRL(line.unitCents * line.quantity)}</p>
                   </div>
                   {/* Alvos de 44×44 px (WCAG 2.5.5), para tocar com uma mão no celular */}
-                  <div className="flex items-center gap-1 shrink-0">
+                  <div className="flex items-center gap-1 shrink-0 ml-auto">
                     <button type="button" onClick={() => dispatch({ type: 'decrement', key: line.key })} aria-label={`Diminuir ${line.name}`} className="w-11 h-11 flex items-center justify-center rounded-xl bg-zinc-800 text-zinc-200">
                       <Minus size={16} aria-hidden="true" />
                     </button>
