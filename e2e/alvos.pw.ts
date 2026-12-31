@@ -54,6 +54,16 @@ for (const largura of [320, 375]) {
       return { rola: li.scrollWidth > li.clientWidth, sai: caixa.right > dialogo.right + 0.5 || caixa.left < dialogo.left - 0.5 };
     }));
     expect(medidas).toEqual([{ rola: false, sai: false }, { rola: false, sai: false }]);
+    // O texto do item (nome, acompanhamentos e preço) não fica embaixo dos botões de quantidade.
+    const cobertos = await itens.evaluateAll((lis) => lis.filter((li) => {
+      const botoes = li.querySelector('button')!.parentElement!.getBoundingClientRect();
+      return [...li.querySelectorAll('p')].some((p) => {
+        const faixa = document.createRange();
+        faixa.selectNodeContents(p);
+        return [...faixa.getClientRects()].some((r) => r.right > botoes.left + 0.5 && r.left < botoes.right && r.bottom > botoes.top + 0.5 && r.top < botoes.bottom - 0.5);
+      });
+    }).length);
+    expect(cobertos).toBe(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 }
